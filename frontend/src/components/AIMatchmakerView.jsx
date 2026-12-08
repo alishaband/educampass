@@ -1,0 +1,234 @@
+import React, { useState, useEffect } from "react";
+import { Sparkles, Cpu, ArrowRight, Star } from "lucide-react";
+import { api } from "../api/client";
+
+export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggleCart, cartIds }) {
+  const [prefs, setPrefs] = useState({
+    city: "",
+    board: "",
+    schoolType: "",
+    maxFeeLakhs: 5,
+    priorities: ["tech"],
+    queryText: "robotics smart classes sports",
+    topK: 6,
+  });
+  const [results, setResults] = useState([]);
+  const [engineSource, setEngineSource] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function runModel(currentPrefs = prefs) {
+    setLoading(true);
+    try {
+      const res = await api.recommendAI(currentPrefs);
+      setResults(res.recommendations || []);
+      setEngineSource(res.source || res.engine || "ml-engine");
+    } catch {
+      setResults([]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    runModel();
+  }, []);
+
+  function togglePriority(tag) {
+    const next = prefs.priorities.includes(tag)
+      ? prefs.priorities.filter((p) => p !== tag)
+      : [...prefs.priorities, tag];
+    setPrefs((p) => ({ ...p, priorities: next }));
+  }
+
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-indigo-950 via-slate-900 to-violet-950 text-white border border-indigo-500/30 shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 mb-3">
+              <Cpu className="w-3.5 h-3.5" /> Python + Scikit-Learn ML Matchmaker
+            </span>
+            <h1 className="font-display text-2xl sm:text-4xl font-bold">
+              Explainable AI School Fit Studio
+            </h1>
+            <p className="text-sm text-slate-300 mt-1 max-w-2xl">
+              Tune your child’s curriculum, budget, city, and campus priorities. Our TF-IDF + weighted cosine similarity
+              model ranks schools and explains every percentage point.
+            </p>
+          </div>
+          {engineSource && (
+            <div className="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs">
+              Active Engine: <strong className="text-emerald-300">{engineSource}</strong>
+            </div>
+          )}
+        </div>
+
+        {/* Controls */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div>
+            <label className="text-xs font-semibold text-slate-300 block mb-1">City</label>
+            <select
+              value={prefs.city}
+              onChange={(e) => setPrefs({ ...prefs, city: e.target.value })}
+              className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white"
+            >
+              <option value="">Anywhere in India</option>
+              {cities.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-300 block mb-1">Board</label>
+            <select
+              value={prefs.board}
+              onChange={(e) => setPrefs({ ...prefs, board: e.target.value })}
+              className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white"
+            >
+              <option value="">Any Board</option>
+              {boards.map((b) => (
+                <option key={b} value={b}>{b}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-300 block mb-1">School Format</label>
+            <select
+              value={prefs.schoolType}
+              onChange={(e) => setPrefs({ ...prefs, schoolType: e.target.value })}
+              className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white"
+            >
+              <option value="">All Types</option>
+              <option value="Day">Day</option>
+              <option value="Boarding">Boarding</option>
+              <option value="Day-cum-Boarding">Day-cum-Boarding</option>
+              <option value="Online">Online</option>
+            </select>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-300 block mb-1">
+              Max Annual Fee: <strong className="text-amber-300">{prefs.maxFeeLakhs >= 12 ? "No Limit" : `₹${prefs.maxFeeLakhs}L/yr`}</strong>
+            </label>
+            <input
+              type="range"
+              min="1"
+              max="12"
+              step="0.5"
+              value={prefs.maxFeeLakhs}
+              onChange={(e) => setPrefs({ ...prefs, maxFeeLakhs: Number(e.target.value) })}
+              className="w-full accent-amber-400 mt-2"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 mt-5 pt-4 border-t border-white/10">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-slate-300 mr-1">Priorities:</span>
+            {[
+              { id: "tech", label: "STEM & Robotics" },
+              { id: "sports", label: "Sports & Pool" },
+              { id: "arts", label: "Arts & Music" },
+              { id: "transport", label: "Bus Transport" },
+              { id: "boarding", label: "Hostel / Boarding" },
+            ].map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => togglePriority(p.id)}
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                  prefs.priorities.includes(p.id)
+                    ? "bg-amber-400 text-slate-950 border-amber-400"
+                    : "bg-white/5 text-slate-200 border-white/20 hover:bg-white/10"
+                }`}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            onClick={() => runModel(prefs)}
+            disabled={loading}
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 hover:opacity-95 cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4" />
+            {loading ? "Scoring..." : "Compute ML Rankings"}
+          </button>
+        </div>
+      </div>
+
+      {/* Results */}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {results.map(({ school, matchPercent, tfidfSimilarity, breakdown }, idx) => {
+          const inCart = cartIds.includes(school._id);
+          return (
+            <div
+              key={school._id}
+              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col gap-4 shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                    RANK #{idx + 1} · TF-IDF {tfidfSimilarity}
+                  </span>
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white mt-0.5">{school.name}</h3>
+                  <p className="text-xs text-slate-500">
+                    {school.locality}, {school.city} · ₹{school.fees.annualTuitionLakhs}L/yr
+                  </p>
+                </div>
+                <div className="shrink-0 w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 flex flex-col items-center justify-center">
+                  <span className="text-base font-extrabold text-indigo-600 dark:text-indigo-400 leading-none">
+                    {matchPercent}%
+                  </span>
+                  <span className="text-[9px] font-bold uppercase text-slate-500">Match</span>
+                </div>
+              </div>
+
+              {/* Explainable Bars */}
+              <div className="space-y-2 text-xs">
+                {[
+                  { label: "Budget Fit", val: breakdown.budgetFit, color: "bg-emerald-500" },
+                  { label: "Board & Format", val: breakdown.curriculumFit, color: "bg-indigo-500" },
+                  { label: "Facilities & NLP", val: breakdown.facilityFit, color: "bg-violet-500" },
+                  { label: "Location", val: breakdown.locationFit, color: "bg-amber-500" },
+                ].map((bar) => (
+                  <div key={bar.label}>
+                    <div className="flex justify-between text-[11px] text-slate-500 mb-0.5">
+                      <span>{bar.label}</span>
+                      <span className="font-bold text-slate-700 dark:text-slate-300">{bar.val}%</span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <div className={`h-full ${bar.color}`} style={{ width: `${bar.val}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 mt-auto">
+                <span className="text-xs font-bold text-amber-500 flex items-center gap-1">
+                  <Star className="w-3.5 h-3.5 fill-amber-400" /> {school.rating.overall}
+                </span>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => onViewSchool(school)}
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    Inspect
+                  </button>
+                  <button
+                    onClick={() => onToggleCart(school._id)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer ${
+                      inCart ? "bg-emerald-600 text-white" : "bg-indigo-600 text-white"
+                    }`}
+                  >
+                    {inCart ? "In CAF" : "Apply"} <ArrowRight className="w-3 h-3" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
