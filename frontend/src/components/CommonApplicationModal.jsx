@@ -12,7 +12,7 @@ export default function CommonApplicationModal({
   onRequireAuth,
   onApplicationSubmitted,
 }) {
-  const [step, setStep] = useState(1); // 1: Form & Review, 2: Payment Gateway, 3: Receipt
+  const [step, setStep] = useState(1);
   const [method, setMethod] = useState("UPI");
   const [upiId, setUpiId] = useState("parent@okaxis");
   const [orderInfo, setOrderInfo] = useState(null);

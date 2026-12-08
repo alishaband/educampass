@@ -61,7 +61,7 @@ export default function CompareModal({ schools, onClose, onRemove }) {
                 {schools.map((s) => (
                   <th
                     key={s._id}
-                    className="text-left py-3 px-4 border-b border-slate-200 dark:border-slate-800 min-w-[200px]"
+                    className="text-left py-3 px-4 border-b border-slate-200 dark:border-slate-800 min-w-50"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>

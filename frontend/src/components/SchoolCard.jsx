@@ -71,7 +71,8 @@ export default function SchoolCard({
           </div>
           <button
             onClick={() => onToggleShortlist(school._id)}
-            aria-label="Shortlist school"
+            aria-label={isShortlisted ? "Remove from shortlist" : "Add to shortlist"}
+            aria-pressed={isShortlisted}
             className={`p-2 rounded-xl border transition shrink-0 cursor-pointer ${
               isShortlisted
                 ? "bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-500"

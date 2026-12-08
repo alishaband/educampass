@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { X, Lock, Sparkles } from "lucide-react";
+import { X, Lock } from "lucide-react";
 import { api, setToken } from "../api/client";
 
 export default function AuthModal({ open, onClose, onSuccess }) {
@@ -26,21 +26,6 @@ export default function AuthModal({ open, onClose, onSuccess }) {
     }
   }
 
-  async function loginDemo() {
-    setError("");
-    setLoading(true);
-    try {
-      const res = await api.login({ email: "parent@educompass.in", password: "Parent@123" });
-      setToken(res.token);
-      onSuccess(res.user);
-      onClose();
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <div
       className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
@@ -57,16 +42,6 @@ export default function AuthModal({ open, onClose, onSuccess }) {
         <h2 className="font-display text-2xl font-bold mb-4">
           {mode === "login" ? "Welcome Back" : "Create Parent Account"}
         </h2>
-
-        <button
-          type="button"
-          onClick={loginDemo}
-          disabled={loading}
-          className="w-full mb-4 py-2.5 px-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-amber-100 cursor-pointer"
-        >
-          <Sparkles className="w-4 h-4" />
-          1-Click Demo Parent Sign In (parent@educompass.in)
-        </button>
 
         {error && (
           <div className="mb-3 p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 text-xs font-semibold">

@@ -43,7 +43,7 @@ npm run dev:backend
 npm run dev:frontend
 ```
 
-> **Demo Parent Account:** `parent@educompass.in` / `Parent@123` (1-click sign-in inside the Sign In modal).
+Create a parent account from the Sign In modal to access applications and admissions tracking.
 
 ## Deploying to Vercel + GitHub
 

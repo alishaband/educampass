@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { memoryStore, ensureDemoUserAndSeed } from "../models/Schemas.js";
+import { memoryStore, ensureSeedData } from "../models/Schemas.js";
 
 let initPromise = null;
 
@@ -16,7 +16,7 @@ export async function connectDB() {
       memoryStore.connectedToMongo = false;
       console.warn("⚠️  MongoDB unreachable, using resilient in-memory data store:", err.message);
     }
-    await ensureDemoUserAndSeed();
+    await ensureSeedData();
     return memoryStore.connectedToMongo;
   })();
 

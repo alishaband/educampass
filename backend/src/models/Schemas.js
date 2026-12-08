@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import bcrypt from "bcryptjs";
 import { SEED_SCHOOLS } from "../seed/schoolsData.js";
 
 const schoolSchema = new mongoose.Schema(
@@ -206,11 +205,10 @@ export const memoryStore = {
   counseling: [],
 };
 
-let demoSeeded = false;
-export async function ensureDemoUserAndSeed() {
-  if (demoSeeded) return;
-  demoSeeded = true;
-  const demoPasswordHash = await bcrypt.hash("Parent@123", 10);
+let seedDataLoaded = false;
+export async function ensureSeedData() {
+  if (seedDataLoaded) return;
+  seedDataLoaded = true;
 
   if (memoryStore.connectedToMongo) {
     const hasSuburbanCollege = await SchoolModel.findOne({ _id: "col-1" });
@@ -219,24 +217,6 @@ export async function ensureDemoUserAndSeed() {
       await SchoolModel.deleteMany({});
       await SchoolModel.insertMany(SEED_SCHOOLS);
     }
-    const existingDemo = await UserModel.findOne({ email: "parent@educompass.in" });
-    if (!existingDemo) {
-      await UserModel.create({
-        name: "Aarav Mehta",
-        email: "parent@educompass.in",
-        phone: "+91 98765 43210",
-        city: "Vile Parle",
-        passwordHash: demoPasswordHash,
-        shortlist: ["col-1", "col-5"],
-        childProfile: {
-          childName: "Riya Mehta",
-          dob: "2009-01-14",
-          targetClass: "FYJC (11th) / B.Tech",
-          preferredBoard: "Science",
-          annualBudgetLakhs: 2.5,
-        },
-      });
-    }
     const revCount = await ReviewModel.countDocuments();
     if (revCount === 0 || !hasSuburbanCollege) {
       await ReviewModel.deleteMany({});
@@ -244,24 +224,5 @@ export async function ensureDemoUserAndSeed() {
         memoryStore.reviews.map(({ _id, ...rest }) => rest)
       );
     }
-  } else {
-    memoryStore.users.push({
-      _id: "usr-demo-1",
-      name: "Aarav Mehta",
-      email: "parent@educompass.in",
-      phone: "+91 98765 43210",
-      city: "Vile Parle",
-      passwordHash: demoPasswordHash,
-      role: "parent",
-      shortlist: ["col-1", "col-5"],
-      childProfile: {
-        childName: "Riya Mehta",
-        dob: "2009-01-14",
-        targetClass: "FYJC (11th) / B.Tech",
-        preferredBoard: "Science",
-        annualBudgetLakhs: 2.5,
-      },
-      createdAt: new Date().toISOString(),
-    });
   }
 }

@@ -19,13 +19,11 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
   const [reviews, setReviews] = useState([]);
   const [loadingReviews, setLoadingReviews] = useState(false);
 
-  // Unique Feature: Admission Points & Readiness Calculator state
   const [distanceBand, setDistanceBand] = useState("3km");
   const [hasSibling, setHasSibling] = useState(false);
   const [isAlumni, setIsAlumni] = useState(false);
   const [isFirstChild, setIsFirstChild] = useState(true);
 
-  // Review form state
   const [revName, setRevName] = useState("");
   const [revRating, setRevRating] = useState(5);
   const [revTitle, setRevTitle] = useState("");
@@ -87,7 +85,6 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl">
-        {/* Header Banner */}
         <div
           className="p-6 text-white relative"
           style={{ background: `linear-gradient(135deg, ${school.themeColor || "#4f46e5"}, #0f172a)` }}
@@ -132,7 +129,6 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
           </div>
         </div>
 
-        {/* Sub-navigation tabs */}
         <div className="flex border-b border-slate-200 dark:border-slate-800 px-6 gap-4 overflow-x-auto bg-slate-50/70 dark:bg-slate-900">
           {[
             { id: "overview", label: "Overview & Fees", icon: FileText },
@@ -157,7 +153,6 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
           })}
         </div>
 
-        {/* Scrollable Content */}
         <div className="p-6 overflow-y-auto flex-1 space-y-6">
           {tab === "overview" && (
             <>
@@ -423,7 +418,6 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
           )}
         </div>
 
-        {/* Footer CTA */}
         <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex items-center justify-between gap-3">
           <div>
             <div className="text-xs text-slate-500">Common Form Fee</div>

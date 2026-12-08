@@ -143,7 +143,7 @@ export default function AIChatWidget({ open, setOpen, onViewSchool, onApplyFilte
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white font-bold text-sm shadow-xl shadow-indigo-500/30 hover:scale-105 transition cursor-pointer"
+          className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white font-bold text-sm shadow-xl shadow-indigo-500/30 hover:scale-105 transition cursor-pointer"
         >
           <Bot className="w-5 h-5" />
           <span>Ask Nova AI</span>
@@ -154,7 +154,7 @@ export default function AIChatWidget({ open, setOpen, onViewSchool, onApplyFilte
       {open && (
         <div className="fixed bottom-4 right-4 z-50 w-[min(410px,calc(100vw-2rem))] h-[min(600px,82vh)] bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="px-4 py-3.5 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-between">
+          <div className="px-4 py-3.5 bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
                 <Bot className="w-5 h-5" />

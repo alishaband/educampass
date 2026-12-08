@@ -42,14 +42,14 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-indigo-950 via-slate-900 to-violet-950 text-white border border-indigo-500/30 shadow-xl">
+      <div className="rounded-3xl p-6 sm:p-8 bg-linear-to-br from-indigo-950 via-slate-900 to-violet-950 text-white border border-indigo-500/30 shadow-xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 mb-3">
               <Cpu className="w-3.5 h-3.5" /> Python + Scikit-Learn ML Matchmaker
             </span>
             <h1 className="font-display text-2xl sm:text-4xl font-bold">
-              Mumbai Suburban College AI Fit Studio
+              Mumbai College AI Fit Studio
             </h1>
             <p className="text-sm text-slate-300 mt-1 max-w-2xl">
               Tune your preferred suburb, stream, budget, and campus priorities across Mumbai Suburban colleges. Our
@@ -148,7 +148,7 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
           <button
             onClick={() => runModel(prefs)}
             disabled={loading}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 hover:opacity-95 cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-linear-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 hover:opacity-95 cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             {loading ? "Scoring..." : "Compute ML Rankings"}

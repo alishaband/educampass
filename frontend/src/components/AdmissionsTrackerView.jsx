@@ -17,8 +17,7 @@ export default function AdmissionsTrackerView({ user, applications, onAdvanceSta
         </div>
         <h2 className="font-display text-2xl font-bold">Unified Admissions Tracker</h2>
         <p className="text-sm text-slate-500">
-          Sign in with your parent account (or use our 1-click demo parent account) to view your submitted Common
-          Application Forms, payment receipts, and live interview updates.
+          Sign in with your parent account to view your applications, payment receipts, and interview updates.
         </p>
         <button
           onClick={onOpenAuth}
@@ -36,7 +35,7 @@ export default function AdmissionsTrackerView({ user, applications, onAdvanceSta
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold">Admissions Tracker</h1>
           <p className="text-sm text-slate-500">
-            Live multi-school status for {user.name} · {applications.length} Common Application(s)
+            Track applications for {user.name} · {applications.length} Common Application(s)
           </p>
         </div>
         <button
@@ -50,8 +49,8 @@ export default function AdmissionsTrackerView({ user, applications, onAdvanceSta
       {applications.length === 0 ? (
         <div className="p-10 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
           <p className="text-sm text-slate-500">
-            You haven’t submitted a Common Application Form yet. Add schools to your CAF cart and complete sandbox
-            checkout to see real-time tracking here!
+            You haven’t submitted a Common Application Form yet. Add schools to your CAF cart and complete checkout
+            to track their progress here.
           </p>
           <button
             onClick={onGoDiscover}
@@ -62,61 +61,65 @@ export default function AdmissionsTrackerView({ user, applications, onAdvanceSta
         </div>
       ) : (
         <div className="space-y-5">
-          {applications.map((app) => (
+          {applications.map((application) => (
             <div
-              key={app._id}
+              key={application._id}
               className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div>
                   <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
-                    {app.applicationNumber}
+                    {application.applicationNumber}
                   </span>
                   <h3 className="font-bold text-lg">
-                    {app.studentDetails.studentName} · {app.studentDetails.targetGrade}
+                    {application.studentDetails.studentName} · {application.studentDetails.targetGrade}
                   </h3>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
                   <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Paid ₹{app.totalAmount?.toLocaleString("en-IN")}
+                    <ShieldCheck className="w-3.5 h-3.5" /> Paid ₹{application.totalAmount?.toLocaleString("en-IN")}
                   </span>
                 </div>
               </div>
 
               <div className="space-y-4">
-                {app.schoolsSnapshot.map((s) => {
-                  const activeIdx = STAGES.indexOf(s.status);
+                {application.schoolsSnapshot.map((school) => {
+                  const activeStageIndex = STAGES.indexOf(school.status);
                   return (
                     <div
-                      key={s.schoolId}
+                      key={school.schoolId}
                       className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 space-y-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <div className="font-bold text-sm">{s.name}</div>
-                          <div className="text-xs text-slate-500">{s.city}</div>
+                          <div className="font-bold text-sm">{school.name}</div>
+                          <div className="text-xs text-slate-500">{school.city}</div>
                         </div>
-                        {s.status !== "Offer Received" && (
+                        {school.status !== "Offer Received" && (
                           <button
-                            onClick={() => onAdvanceStage(app._id, s.schoolId, s.status)}
+                            onClick={() => onAdvanceStage(application._id, school.schoolId, school.status)}
                             className="px-3 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center gap-1 cursor-pointer"
                           >
-                            <FastForward className="w-3 h-3" /> Simulate Next Stage
+                            <FastForward className="w-3 h-3" /> Move to Next Stage
                           </button>
                         )}
                       </div>
 
                       <div className="grid grid-cols-4 gap-2">
-                        {STAGES.map((stage, i) => (
+                        {STAGES.map((stage, stageIndex) => (
                           <div key={stage} className="space-y-1">
                             <div
                               className={`h-2 rounded-full ${
-                                i <= activeIdx ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-700"
+                                stageIndex <= activeStageIndex
+                                  ? "bg-emerald-500"
+                                  : "bg-slate-200 dark:bg-slate-700"
                               }`}
                             />
                             <div
                               className={`text-[10px] font-semibold ${
-                                i <= activeIdx ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400"
+                                stageIndex <= activeStageIndex
+                                  ? "text-emerald-600 dark:text-emerald-400"
+                                  : "text-slate-400"
                               }`}
                             >
                               {stage}

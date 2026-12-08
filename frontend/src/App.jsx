@@ -29,7 +29,6 @@ export default function App() {
   const [schools, setSchools] = useState([]);
   const [facets, setFacets] = useState({ cities: [], boards: [] });
   const [loadingSchools, setLoadingSchools] = useState(true);
-  const [apiStatus, setApiStatus] = useState(null);
 
   // Filters
   const [filters, setFilters] = useState({
@@ -45,6 +44,7 @@ export default function App() {
   // User, Shortlist, Compare, CAF Cart
   const [user, setUser] = useState(null);
   const [guestShortlist, setGuestShortlist] = useState([]);
+  const [shortlistError, setShortlistError] = useState("");
   const [compareIds, setCompareIds] = useState([]);
   const [cartIds, setCartIds] = useState([]);
   const [applications, setApplications] = useState([]);
@@ -70,9 +70,8 @@ export default function App() {
     document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
-  // Initial load: health, schools, and current JWT session
+  // Initial load: schools and current JWT session
   useEffect(() => {
-    api.health().then(setApiStatus).catch(() => {});
     api
       .me()
       .then((res) => {
@@ -120,15 +119,32 @@ export default function App() {
   const shortlist = user ? user.shortlist || [] : guestShortlist;
 
   async function handleToggleShortlist(schoolId) {
-    if (user) {
-      try {
-        const res = await api.toggleShortlist(schoolId);
-        setUser((u) => ({ ...u, shortlist: res.shortlist }));
-      } catch {}
-    } else {
+    setShortlistError("");
+    if (!user) {
       setGuestShortlist((prev) =>
         prev.includes(schoolId) ? prev.filter((id) => id !== schoolId) : [...prev, schoolId]
       );
+      return;
+    }
+
+    const previousShortlist = user.shortlist || [];
+    const nextShortlist = previousShortlist.includes(schoolId)
+      ? previousShortlist.filter((id) => id !== schoolId)
+      : [...previousShortlist, schoolId];
+    setUser((currentUser) =>
+      currentUser ? { ...currentUser, shortlist: nextShortlist } : currentUser
+    );
+
+    try {
+      const res = await api.toggleShortlist(schoolId);
+      setUser((currentUser) =>
+        currentUser ? { ...currentUser, shortlist: res.shortlist } : currentUser
+      );
+    } catch (err) {
+      setUser((currentUser) =>
+        currentUser ? { ...currentUser, shortlist: previousShortlist } : currentUser
+      );
+      setShortlistError(err.message);
     }
   }
 
@@ -207,11 +223,19 @@ export default function App() {
       />
 
       <main className="flex-1 pb-24">
+        {shortlistError && (
+          <div
+            role="alert"
+            className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 text-sm text-rose-600 dark:text-rose-400"
+          >
+            Could not update your shortlist: {shortlistError}
+          </div>
+        )}
         {activeTab === "discover" && (
           <>
             {/* Unique Editorial Hero */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-6">
-              <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 text-white p-7 sm:p-11 border border-indigo-500/20 shadow-2xl">
+              <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-indigo-950 via-slate-900 to-slate-950 text-white p-7 sm:p-11 border border-indigo-500/20 shadow-2xl">
                 <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
                 <div className="absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
 
@@ -221,9 +245,9 @@ export default function App() {
                     Mumbai Suburban Colleges · Verified Official Links & 1-Click CAF
                   </div>
                   <h1 className="font-display text-3xl sm:text-5xl font-bold leading-[1.1] tracking-tight">
-                    Explore Mumbai Suburban{" "}
-                    <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
-                      top colleges & apply.
+                    Your future starts at the{" "}
+                    <span className="bg-linear-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
+                      right college.
                     </span>
                   </h1>
                   <p className="text-sm sm:text-base text-slate-300 max-w-2xl">
@@ -234,7 +258,7 @@ export default function App() {
                   <div className="flex flex-wrap gap-3 pt-1">
                     <button
                       onClick={() => setChatOpen(true)}
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:opacity-95 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-linear-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:opacity-95 cursor-pointer"
                     >
                       <Sparkles className="w-4 h-4" /> Ask Nova AI Matchmaker
                     </button>
@@ -248,9 +272,9 @@ export default function App() {
                 </div>
 
                 {/* Live Platform Strip */}
-                <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-white/10 text-xs">
+                <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/10 text-xs">
                   <div>
-                    <div className="text-slate-400">Mumbai Suburban Hubs</div>
+                    <div className="text-slate-400">Mumbai colleges </div>
                     <div className="text-lg font-extrabold">{schools.length} Colleges</div>
                   </div>
                   <div>
@@ -260,12 +284,6 @@ export default function App() {
                   <div>
                     <div className="text-slate-400">AI Recommender</div>
                     <div className="text-lg font-extrabold text-amber-300">TF-IDF + ML</div>
-                  </div>
-                  <div>
-                    <div className="text-slate-400">Backend Status</div>
-                    <div className="text-lg font-extrabold text-sky-300">
-                      {apiStatus?.database === "mongodb" ? "MongoDB Live" : "API Live"}
-                    </div>
                   </div>
                 </div>
               </div>
@@ -293,7 +311,7 @@ export default function App() {
                   </div>
 
                   <span className="text-xs font-semibold text-slate-500">
-                    Showing <strong>{schools.length}</strong> Mumbai Suburban colleges
+                    Showing <strong>{schools.length}</strong> Mumbai  colleges
                   </span>
                 </div>
 
@@ -507,16 +525,14 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3">
           <span className="flex items-center gap-1.5 font-semibold">
             <GraduationCap className="w-4 h-4 text-indigo-600" />
-            EduCompass — React · Tailwind · Express · MongoDB · Python ML · Payment Gateway
+            EduCompass
           </span>
           <span className="flex items-center gap-1">
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
-            Sample data for demonstration; ready for Vercel + MongoDB Atlas deployment.
           </span>
         </div>
       </footer>
 
-      {/* Modals & AI Chatbox */}
       <SchoolDetailModal
         school={detailSchool}
         inCart={detailSchool ? cartIds.includes(detailSchool._id) : false}
