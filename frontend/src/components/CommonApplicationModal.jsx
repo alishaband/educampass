@@ -22,9 +22,9 @@ export default function CommonApplicationModal({
 
   const [student, setStudent] = useState({
     studentName: "",
-    dob: "2022-05-10",
+    dob: "2008-05-10",
     gender: "Prefer not to say",
-    targetGrade: "Nursery",
+    targetGrade: "FYJC (11th)",
     previousSchool: "",
   });
   const [parent, setParent] = useState({
@@ -32,7 +32,7 @@ export default function CommonApplicationModal({
     email: "",
     phone: "",
     address: "",
-    city: "Delhi",
+    city: "Vile Parle",
   });
 
   useEffect(() => {
@@ -214,17 +214,22 @@ export default function CommonApplicationModal({
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold block mb-1">Applying For Class *</label>
+                  <label className="text-xs font-semibold block mb-1">Applying For Program / Stream *</label>
                   <select
                     value={student.targetGrade}
                     onChange={(e) => setStudent({ ...student, targetGrade: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
-                    {["Nursery", "LKG", "UKG", "Class 1", "Class 3", "Class 5", "Class 6", "Class 9", "Class 11"].map(
-                      (g) => (
-                        <option key={g} value={g}>{g}</option>
-                      )
-                    )}
+                    {[
+                      "FYJC (11th)",
+                      "B.Com / BAF / BMS",
+                      "B.Sc / B.Sc IT / CS",
+                      "B.A. / BAMMC",
+                      "B.Tech / B.E.",
+                      "MBA / M.Sc / M.Com",
+                    ].map((g) => (
+                      <option key={g} value={g}>{g}</option>
+                    ))}
                   </select>
                 </div>
                 <div>

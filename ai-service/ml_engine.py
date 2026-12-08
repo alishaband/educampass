@@ -12,11 +12,11 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 FACILITY_SYNONYMS: Dict[str, List[str]] = {
-    "sports": ["sports", "pool", "swimming", "tennis", "golf", "horse", "athletic", "cricket", "football"],
-    "tech": ["robot", "ai", "smart", "stem", "coding", "lab", "maker", "adaptive"],
-    "arts": ["art", "music", "theatre", "debate", "performing", "design", "literary", "heritage"],
-    "boarding": ["hostel", "boarding", "residential"],
-    "transport": ["transport", "bus", "commute"],
+    "sports": ["sports", "pool", "swimming", "cricket", "turf", "squash", "olympic", "ground"],
+    "tech": ["ai", "robot", "smart", "data science", "cloud", "iot", "lab", "incubation", "tbi", "riidl", "coding"],
+    "arts": ["art", "auditorium", "theatre", "media", "studio", "fest", "kshitij", "umang", "cultural"],
+    "placement": ["placement", "bloomberg", "startup", "incubat", "internship"],
+    "campus": ["acre", "green", "botanical", "lake", "hostel"],
 }
 
 
@@ -40,18 +40,18 @@ def build_school_corpus(schools: List[Dict[str, Any]]) -> List[str]:
 def extract_query_preferences(message: str, schools: List[Dict[str, Any]]) -> Dict[str, Any]:
     lower = (message or "").lower()
     cities = sorted({s.get("city", "") for s in schools if s.get("city")})
-    boards = ["CBSE", "CISCE", "ICSE", "IB", "IGCSE", "Cambridge", "NIOS"]
+    boards = ["Science", "Commerce", "Arts", "Engineering", "Management", "Autonomous", "FYJC", "Deemed University"]
 
     matched_cities = [c for c in cities if c.lower() in lower]
-    matched_boards = [b for b in boards if re.search(rf"\b{re.escape(b.lower())}\b", lower)]
+    matched_boards = [b for b in boards if b.lower() in lower]
 
     school_type: Optional[str] = None
-    if re.search(r"\b(boarding|residential|hostel)\b", lower):
-        school_type = "Boarding"
-    elif re.search(r"\b(online|virtual|remote)\b", lower):
-        school_type = "Online"
-    elif re.search(r"\bday\b", lower):
-        school_type = "Day"
+    if re.search(r"\b(engineering|b\.?tech|cet|jee)\b", lower):
+        school_type = "Engineering & Tech"
+    elif re.search(r"\b(deemed|university|iit)\b", lower):
+        school_type = "Deemed University"
+    elif re.search(r"\b(junior|degree|fyjc|bcom|bsc|ba)\b", lower):
+        school_type = "Junior & Degree"
 
     max_budget: Optional[float] = None
     lakh_match = re.search(

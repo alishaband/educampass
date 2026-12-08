@@ -1,5 +1,5 @@
 import React from "react";
-import { MapPin, Star, Heart, Scale, Plus, Check, CalendarClock, Sparkles } from "lucide-react";
+import { MapPin, Star, Heart, Scale, Plus, Check, CalendarClock, Sparkles, ExternalLink } from "lucide-react";
 
 export default function SchoolCard({
   school,
@@ -145,6 +145,21 @@ export default function SchoolCard({
             </span>
           )}
         </div>
+
+        {/* Official Website Link */}
+        {school.websiteUrl && (
+          <a
+            href={school.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-950/70 transition"
+          >
+            <span className="truncate">{school.websiteUrl.replace(/^https?:\/\/(www\.)?/, "")}</span>
+            <span className="inline-flex items-center gap-1 shrink-0 font-bold">
+              Official Link <ExternalLink className="w-3 h-3" />
+            </span>
+          </a>
+        )}
 
         {/* Actions */}
         <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">

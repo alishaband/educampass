@@ -61,8 +61,8 @@ export default function App() {
   const [counseling, setCounseling] = useState({
     parentName: "",
     phone: "",
-    city: "Delhi",
-    targetClass: "Nursery",
+    city: "Vile Parle",
+    targetClass: "FYJC (11th) / UG",
   });
   const [counselingStatus, setCounselingStatus] = useState("");
 
@@ -174,7 +174,7 @@ export default function App() {
     try {
       const res = await api.requestCounseling(counseling);
       setCounselingStatus(res.message);
-      setCounseling({ parentName: "", phone: "", city: "Delhi", targetClass: "Nursery" });
+      setCounseling({ parentName: "", phone: "", city: "Vile Parle", targetClass: "FYJC (11th) / UG" });
     } catch (err) {
       setCounselingStatus(err.message);
     }
@@ -218,17 +218,17 @@ export default function App() {
                 <div className="relative z-10 max-w-3xl space-y-4">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-amber-200">
                     <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                    AI-Ranked School Discovery · 1 Common Application Form
+                    Mumbai Suburban Colleges · Verified Official Links & 1-Click CAF
                   </div>
                   <h1 className="font-display text-3xl sm:text-5xl font-bold leading-[1.1] tracking-tight">
-                    Discover, calculate admission odds &{" "}
+                    Explore Mumbai Suburban{" "}
                     <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
-                      apply in one click.
+                      top colleges & apply.
                     </span>
                   </h1>
                   <p className="text-sm sm:text-base text-slate-300 max-w-2xl">
-                    Compare transparent fees across India’s top Day, Boarding, and Online schools, compute real-time
-                    neighborhood admission points, and let Nova AI match your child’s strengths.
+                    Discover Junior, Degree, Engineering & Autonomous colleges across Vile Parle, Andheri, Bandra,
+                    Powai, Vidyavihar, Chembur, Kandivali, Malad, Borivali & Mulund — with official links and AI matching.
                   </p>
 
                   <div className="flex flex-wrap gap-3 pt-1">
@@ -250,12 +250,12 @@ export default function App() {
                 {/* Live Platform Strip */}
                 <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-white/10 text-xs">
                   <div>
-                    <div className="text-slate-400">Verified Campuses</div>
-                    <div className="text-lg font-extrabold">{schools.length} Curated</div>
+                    <div className="text-slate-400">Mumbai Suburban Hubs</div>
+                    <div className="text-lg font-extrabold">{schools.length} Colleges</div>
                   </div>
                   <div>
-                    <div className="text-slate-400">Common Form Bundle</div>
-                    <div className="text-lg font-extrabold text-emerald-300">₹0 Extra on 2+</div>
+                    <div className="text-slate-400">Official College Links</div>
+                    <div className="text-lg font-extrabold text-emerald-300">Direct Verified</div>
                   </div>
                   <div>
                     <div className="text-slate-400">AI Recommender</div>
@@ -277,7 +277,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   {/* Campus Type Tabs */}
                   <div className="inline-flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-                    {["All", "Day", "Boarding", "Day-cum-Boarding", "Online"].map((t) => (
+                    {["All", "Junior & Degree", "Engineering & Tech", "Deemed University"].map((t) => (
                       <button
                         key={t}
                         onClick={() => setFilters((f) => ({ ...f, type: t }))}
@@ -293,7 +293,7 @@ export default function App() {
                   </div>
 
                   <span className="text-xs font-semibold text-slate-500">
-                    Showing <strong>{schools.length}</strong> verified schools
+                    Showing <strong>{schools.length}</strong> Mumbai Suburban colleges
                   </span>
                 </div>
 
@@ -304,7 +304,7 @@ export default function App() {
                     <input
                       value={filters.q}
                       onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
-                      placeholder="Search school, locality, robotics, pool..."
+                      placeholder="Search Mithibai, SPIT, Andheri, B.Tech, BMS..."
                       className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:border-indigo-500"
                     />
                   </div>
@@ -314,7 +314,7 @@ export default function App() {
                     onChange={(e) => setFilters((f) => ({ ...f, city: e.target.value }))}
                     className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
                   >
-                    <option value="All">All Cities</option>
+                    <option value="All">All Suburbs</option>
                     {facets.cities.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
@@ -325,7 +325,7 @@ export default function App() {
                     onChange={(e) => setFilters((f) => ({ ...f, board: e.target.value }))}
                     className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
                   >
-                    <option value="All">All Boards</option>
+                    <option value="All">All Streams</option>
                     {facets.boards.map((b) => (
                       <option key={b} value={b}>{b}</option>
                     ))}
@@ -337,10 +337,10 @@ export default function App() {
                     className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
                   >
                     <option value="99">Any Annual Fee</option>
-                    <option value="1.5">Up to ₹1.5L/yr</option>
-                    <option value="3">Up to ₹3L/yr</option>
-                    <option value="6">Up to ₹6L/yr</option>
-                    <option value="9">Up to ₹9L/yr</option>
+                    <option value="0.5">Up to ₹50k/yr</option>
+                    <option value="1">Up to ₹1L/yr</option>
+                    <option value="2">Up to ₹2L/yr</option>
+                    <option value="3.5">Up to ₹3.5L/yr</option>
                   </select>
 
                   <select
@@ -427,7 +427,7 @@ export default function App() {
                     onChange={(e) => setCounseling({ ...counseling, city: e.target.value })}
                     className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
                   >
-                    {["Delhi", "Bangalore", "Mumbai", "Pune", "Noida", "Gurgaon", "Dehradun", "Hyderabad", "Online"].map(
+                    {["Vile Parle", "Andheri", "Bandra", "Powai", "Vidyavihar", "Chembur", "Kandivali", "Malad", "Borivali", "Mulund"].map(
                       (c) => (
                         <option key={c} value={c}>{c}</option>
                       )
@@ -438,7 +438,7 @@ export default function App() {
                     onChange={(e) => setCounseling({ ...counseling, targetClass: e.target.value })}
                     className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
                   >
-                    {["Nursery", "LKG", "UKG", "Class 1", "Class 4", "Class 6", "Class 9", "Class 11"].map((cl) => (
+                    {["FYJC (11th) / UG", "B.Com / BMS / BAF", "B.Sc / IT / CS", "B.Tech / MHT-CET", "M.Sc / MBA"].map((cl) => (
                       <option key={cl} value={cl}>{cl}</option>
                     ))}
                   </select>

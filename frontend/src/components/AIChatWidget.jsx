@@ -1,19 +1,19 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Bot, X, Send, Sparkles, SlidersHorizontal, ArrowUpRight, RotateCcw } from "lucide-react";
+import { Bot, X, Send, Sparkles, SlidersHorizontal, ArrowUpRight, RotateCcw, ExternalLink } from "lucide-react";
 import { api } from "../api/client";
 
 const QUICK_PROMPTS = [
-  "IB or CBSE schools in Bangalore under ₹8L",
-  "Affordable CBSE day schools in Delhi under ₹2.5L",
-  "Top boarding schools with horse riding and sports",
-  "Online schools under ₹1L with 1:1 mentor",
+  "Engineering colleges in Vile Parle or Andheri",
+  "Commerce colleges in Bandra or Mulund under ₹0.6L",
+  "Autonomous colleges in Kandivali or Malad",
+  "Top colleges in Powai or Chembur with AI labs",
 ];
 
 const QUIZ_STEPS = [
-  { key: "schoolType", question: "Step 1/4: Which schooling format fits your family?", options: ["Day", "Boarding", "Online", "All"] },
-  { key: "board", question: "Step 2/4: Preferred educational board?", options: ["CBSE", "CISCE", "IB", "IGCSE", "Any"] },
-  { key: "maxFeeLakhs", question: "Step 3/4: Annual tuition budget?", options: ["Up to ₹2L", "Up to ₹5L", "Up to ₹10L", "No Limit"] },
-  { key: "priorities", question: "Step 4/4: Top campus priority?", options: ["Tech & AI", "Sports & Pool", "Arts & Music", "Academics"] },
+  { key: "schoolType", question: "Step 1/4: Which college type are you targeting?", options: ["Junior & Degree", "Engineering & Tech", "Deemed University", "All"] },
+  { key: "board", question: "Step 2/4: Preferred stream or track?", options: ["Science", "Commerce", "Arts", "Engineering", "Management", "Any"] },
+  { key: "maxFeeLakhs", question: "Step 3/4: Annual tuition budget?", options: ["Up to ₹0.5L", "Up to ₹1.5L", "Up to ₹2.5L", "No Limit"] },
+  { key: "priorities", question: "Step 4/4: Top campus priority?", options: ["Tech & AI Labs", "Placements", "Sports & Campus", "Cultural & Arts"] },
 ];
 
 export default function AIChatWidget({ open, setOpen, onViewSchool, onApplyFilters }) {
@@ -99,12 +99,12 @@ export default function AIChatWidget({ open, setOpen, onViewSchool, onApplyFilte
     } else {
       setQuizIdx(null);
       setLoading(true);
-      const feeMap = { "Up to ₹2L": 2, "Up to ₹5L": 5, "Up to ₹10L": 10, "No Limit": 99 };
+      const feeMap = { "Up to ₹0.5L": 0.5, "Up to ₹1.5L": 1.5, "Up to ₹2.5L": 2.5, "No Limit": 99 };
       const prioMap = {
-        "Tech & AI": ["tech"],
-        "Sports & Pool": ["sports"],
-        "Arts & Music": ["arts"],
-        Academics: [],
+        "Tech & AI Labs": ["tech"],
+        Placements: ["placement"],
+        "Sports & Campus": ["sports", "campus"],
+        "Cultural & Arts": ["arts"],
       };
       const prefs = {
         schoolType: nextAnswers.schoolType === "All" ? "" : nextAnswers.schoolType,
@@ -233,12 +233,24 @@ export default function AIChatWidget({ open, setOpen, onViewSchool, onApplyFilte
                           </div>
                         )}
 
-                        <button
-                          onClick={() => onViewSchool(school)}
-                          className="mt-2 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 cursor-pointer"
-                        >
-                          View Details & Points <ArrowUpRight className="w-3 h-3" />
-                        </button>
+                        <div className="flex items-center justify-between gap-2 mt-2">
+                          <button
+                            onClick={() => onViewSchool(school)}
+                            className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 cursor-pointer"
+                          >
+                            Details & Points <ArrowUpRight className="w-3 h-3" />
+                          </button>
+                          {school.websiteUrl && (
+                            <a
+                              href={school.websiteUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+                            >
+                              Official Site <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                        </div>
                       </div>
                     ))}
 
@@ -297,7 +309,7 @@ export default function AIChatWidget({ open, setOpen, onViewSchool, onApplyFilte
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask: CBSE in Delhi under ₹2.5L with robotics..."
+              placeholder="Ask: Commerce in Vile Parle under ₹0.6L..."
               className="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm outline-none focus:border-indigo-500"
             />
             <button

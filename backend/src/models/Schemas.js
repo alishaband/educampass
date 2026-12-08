@@ -11,9 +11,11 @@ const schoolSchema = new mongoose.Schema(
     locality: String,
     city: { type: String, index: true },
     state: String,
-    type: { type: String, enum: ["Day", "Boarding", "Day-cum-Boarding", "Online"], index: true },
+    suburbanZone: String,
+    type: { type: String, index: true },
     boards: [String],
     grades: String,
+    websiteUrl: String,
     fees: {
       annualTuitionLakhs: Number,
       admissionFee: Number,
@@ -172,32 +174,32 @@ export const memoryStore = {
   reviews: [
     {
       _id: "rev-1",
-      schoolId: "sch-1",
-      authorName: "Ananya Sharma",
-      relation: "Parent · Class 4",
+      schoolId: "col-1",
+      authorName: "Ananya Deshmukh",
+      relation: "B.Sc CS Student · Mithibai",
       rating: 5,
-      title: "Strong STEM clubs and attentive teachers",
-      comment: "My daughter loves the robotics lab and the bus tracking app gives great peace of mind.",
+      title: "Vibrant autonomous campus right in Vile Parle",
+      comment: "Great faculty, modern computer labs, and Kshitij fest brings the whole suburban student community together.",
       createdAt: new Date("2026-10-12").toISOString(),
     },
     {
       _id: "rev-2",
-      schoolId: "sch-2",
-      authorName: "Rajeev Verma",
-      relation: "Parent · Class 7",
+      schoolId: "col-5",
+      authorName: "Rohan Kulkarni",
+      relation: "B.Tech CS Parent · SPIT Andheri",
       rating: 5,
-      title: "Thoughtful inquiry-based curriculum",
-      comment: "Projects focus on real-world thinking rather than rote memorization. Highly recommended.",
+      title: "Unbeatable coding culture & 47-acre green campus",
+      comment: "Very strong MHT-CET peer group, active hackathons, and excellent software placements.",
       createdAt: new Date("2026-11-02").toISOString(),
     },
     {
       _id: "rev-3",
-      schoolId: "sch-3",
+      schoolId: "col-14",
       authorName: "Meera Nair",
-      relation: "Parent · Grade 6",
+      relation: "Parent · Vidyavihar Campus",
       rating: 5,
-      title: "World-class campus and leadership mentorship",
-      comment: "Transitioning from abroad to Bangalore was effortless thanks to the pastoral care team.",
+      title: "60-acre university campus walkable from Vidyavihar station",
+      comment: "Clean, safe, traffic-free campus with Olympic-grade sports facilities and great startup mentorship.",
       createdAt: new Date("2026-11-18").toISOString(),
     },
   ],
@@ -211,8 +213,10 @@ export async function ensureDemoUserAndSeed() {
   const demoPasswordHash = await bcrypt.hash("Parent@123", 10);
 
   if (memoryStore.connectedToMongo) {
+    const hasSuburbanCollege = await SchoolModel.findOne({ _id: "col-1" });
     const count = await SchoolModel.countDocuments();
-    if (count === 0) {
+    if (count === 0 || !hasSuburbanCollege) {
+      await SchoolModel.deleteMany({});
       await SchoolModel.insertMany(SEED_SCHOOLS);
     }
     const existingDemo = await UserModel.findOne({ email: "parent@educompass.in" });
@@ -221,20 +225,21 @@ export async function ensureDemoUserAndSeed() {
         name: "Aarav Mehta",
         email: "parent@educompass.in",
         phone: "+91 98765 43210",
-        city: "Delhi",
+        city: "Vile Parle",
         passwordHash: demoPasswordHash,
-        shortlist: ["sch-1", "sch-2"],
+        shortlist: ["col-1", "col-5"],
         childProfile: {
           childName: "Riya Mehta",
-          dob: "2023-01-14",
-          targetClass: "Nursery",
-          preferredBoard: "CBSE",
-          annualBudgetLakhs: 3.0,
+          dob: "2009-01-14",
+          targetClass: "FYJC (11th) / B.Tech",
+          preferredBoard: "Science",
+          annualBudgetLakhs: 2.5,
         },
       });
     }
     const revCount = await ReviewModel.countDocuments();
-    if (revCount === 0) {
+    if (revCount === 0 || !hasSuburbanCollege) {
+      await ReviewModel.deleteMany({});
       await ReviewModel.insertMany(
         memoryStore.reviews.map(({ _id, ...rest }) => rest)
       );
@@ -245,16 +250,16 @@ export async function ensureDemoUserAndSeed() {
       name: "Aarav Mehta",
       email: "parent@educompass.in",
       phone: "+91 98765 43210",
-      city: "Delhi",
+      city: "Vile Parle",
       passwordHash: demoPasswordHash,
       role: "parent",
-      shortlist: ["sch-1", "sch-2"],
+      shortlist: ["col-1", "col-5"],
       childProfile: {
         childName: "Riya Mehta",
-        dob: "2023-01-14",
-        targetClass: "Nursery",
-        preferredBoard: "CBSE",
-        annualBudgetLakhs: 3.0,
+        dob: "2009-01-14",
+        targetClass: "FYJC (11th) / B.Tech",
+        preferredBoard: "Science",
+        annualBudgetLakhs: 2.5,
       },
       createdAt: new Date().toISOString(),
     });

@@ -10,6 +10,7 @@ import {
   Plus,
   Check,
   Sparkles,
+  ExternalLink,
 } from "lucide-react";
 import { api } from "../api/client";
 
@@ -100,7 +101,7 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
 
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/20">
-              {school.type} School
+              {school.type}
             </span>
             {school.boards.map((b) => (
               <span key={b} className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/15">
@@ -108,15 +109,27 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
               </span>
             ))}
             <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100">
-              Est. {school.establishedYear} · {school.campusAcres || "Virtual"} {school.campusAcres ? "Acres" : ""}
+              Est. {school.establishedYear} · {school.campusAcres || "Urban"} {school.campusAcres ? "Acres" : ""}
             </span>
           </div>
 
           <h2 className="font-display text-2xl sm:text-3xl font-bold pr-10">{school.name}</h2>
-          <p className="text-sm text-white/85 flex items-center gap-1.5 mt-1">
-            <MapPin className="w-4 h-4" />
-            {school.locality}, {school.city}, {school.state} · Grades {school.grades}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 mt-1.5">
+            <p className="text-sm text-white/85 flex items-center gap-1.5">
+              <MapPin className="w-4 h-4" />
+              {school.locality}, {school.city} ({school.state}) · {school.grades}
+            </p>
+            {school.websiteUrl && (
+              <a
+                href={school.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-900 text-xs font-bold hover:bg-amber-300 transition shadow"
+              >
+                Visit Official Site <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
         </div>
 
         {/* Sub-navigation tabs */}
@@ -250,7 +263,7 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
 
           {tab === "points" && (
             <div className="space-y-5">
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-50 to-amber-50 dark:from-indigo-950/40 dark:to-amber-950/30 border border-indigo-200/70 dark:border-indigo-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-linear-to-r from-indigo-50 to-amber-50 dark:from-indigo-950/40 dark:to-amber-950/30 border border-indigo-200/70 dark:border-indigo-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                     Admission Readiness Score
@@ -265,7 +278,7 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
                 <div className="w-full sm:w-48">
                   <div className="h-3 rounded-full bg-white dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
                     <div
-                      className="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-300"
+                      className="h-full bg-linear-to-r from-indigo-600 to-emerald-500 transition-all duration-300"
                       style={{ width: `${(totalPts / pc.maxPoints) * 100}%` }}
                     />
                   </div>

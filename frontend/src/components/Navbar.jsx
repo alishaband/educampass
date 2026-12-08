@@ -38,7 +38,7 @@ export default function Navbar({
           onClick={() => setActiveTab("discover")}
           className="flex items-center gap-2.5 text-left group cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-amber-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+          <div className="w-9 h-9 rounded-xl bg-linear-to-br from-indigo-600 via-violet-600 to-amber-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
             <Compass className="w-5 h-5" />
           </div>
           <div>
@@ -46,7 +46,7 @@ export default function Navbar({
               EduCompass
             </span>
             <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              AI School Discovery & CAF
+              Mumbai Suburban Colleges
             </span>
           </div>
         </button>

@@ -1,12 +1,12 @@
 // Pure-JS ML Engine Fallback mirroring ai-service/ml_engine.py (TF-IDF + Cosine + Weighted Feature Scoring)
-// Express tries the Python ML microservice (AI_SERVICE_URL) first, and falls back here seamlessly if offline.
+// Tailored for Mumbai Suburban Colleges (Western, Central & Harbour Suburbs).
 
 const FACILITY_SYNONYMS = {
-  sports: ["sports", "pool", "swimming", "tennis", "golf", "horse", "athletic", "cricket", "football"],
-  tech: ["robot", "ai", "smart", "stem", "coding", "lab", "maker", "adaptive"],
-  arts: ["art", "music", "theatre", "debate", "performing", "design", "literary", "heritage"],
-  boarding: ["hostel", "boarding", "residential"],
-  transport: ["transport", "bus", "commute"],
+  sports: ["sports", "pool", "swimming", "cricket", "turf", "squash", "olympic", "ground"],
+  tech: ["ai", "robot", "smart", "data science", "cloud", "iot", "lab", "incubation", "tbi", "riidl", "coding"],
+  arts: ["art", "auditorium", "theatre", "media", "studio", "fest", "kshitij", "umang", "cultural"],
+  placement: ["placement", "bloomberg", "startup", "incubat", "internship"],
+  campus: ["acre", "green", "botanical", "lake", "hostel"],
 };
 
 function tokenize(text) {
@@ -28,24 +28,16 @@ function tfidfCosine(queryTokens, docTokensList) {
   const idf = (t) => Math.log((N + 1) / ((df[t] || 0) + 1)) + 1;
 
   const qVec = {};
-  for (const t of queryTokens) {
-    qVec[t] = (qVec[t] || 0) + 1;
-  }
-  for (const t of Object.keys(qVec)) {
-    qVec[t] *= idf(t);
-  }
+  for (const t of queryTokens) qVec[t] = (qVec[t] || 0) + 1;
+  for (const t of Object.keys(qVec)) qVec[t] *= idf(t);
 
   return docTokensList.map((docTokens) => {
     const dVec = {};
-    for (const t of docTokens) {
-      dVec[t] = (dVec[t] || 0) + 1;
-    }
+    for (const t of docTokens) dVec[t] = (dVec[t] || 0) + 1;
     let dot = 0;
     let normQ = 0;
     let normD = 0;
-    for (const t of Object.keys(qVec)) {
-      normQ += qVec[t] * qVec[t];
-    }
+    for (const t of Object.keys(qVec)) normQ += qVec[t] * qVec[t];
     for (const t of Object.keys(dVec)) {
       const w = dVec[t] * idf(t);
       normD += w * w;
@@ -59,23 +51,28 @@ function tfidfCosine(queryTokens, docTokensList) {
 export function extractQueryPreferences(message, schools) {
   const lower = (message || "").toLowerCase();
   const cities = Array.from(new Set(schools.map((s) => s.city)));
-  const boards = ["CBSE", "CISCE", "ICSE", "IB", "IGCSE", "Cambridge", "NIOS"];
+  const streams = ["Science", "Commerce", "Arts", "Engineering", "Management", "Autonomous", "FYJC", "Deemed University"];
 
   const matchedCities = cities.filter((c) => lower.includes(c.toLowerCase()));
-  const matchedBoards = boards.filter((b) => new RegExp(`\\b${b.toLowerCase()}\\b`).test(lower));
+  const matchedBoards = streams.filter((b) => lower.includes(b.toLowerCase()));
+  if (!matchedBoards.length) {
+    if (/\bb\.?tech|b\.?e\.?|cet|jee|coding|cs|it\b/.test(lower)) matchedBoards.push("Engineering");
+    else if (/\bb\.?com|baf|bms|finance|ca\b/.test(lower)) matchedBoards.push("Commerce");
+    else if (/\bjunior|11th|12th|hsc\b/.test(lower)) matchedBoards.push("FYJC");
+  }
 
   let schoolType = null;
-  if (/\bboarding\b|\bresidential\b|\bhostel\b/.test(lower)) schoolType = "Boarding";
-  else if (/\bonline\b|\bvirtual\b|\bremote\b/.test(lower)) schoolType = "Online";
-  else if (/\bday\b/.test(lower)) schoolType = "Day";
+  if (/\bengineering|b\.?tech|cet|jee\b/.test(lower)) schoolType = "Engineering & Tech";
+  else if (/\bdeemed|university|iit\b/.test(lower)) schoolType = "Deemed University";
+  else if (/\bjunior|degree|fyjc|bcom|bsc|ba\b/.test(lower)) schoolType = "Junior & Degree";
 
   let maxBudget = null;
   const lakhMatch = lower.match(/(?:under|below|upto|up to|max|within|budget)\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)\s*(?:l|lac|lakh|lakhs)?/i);
   if (lakhMatch) {
     const val = parseFloat(lakhMatch[1]);
     maxBudget = val > 25 ? val / 100000 : val;
-  } else if (/\bcheap|affordable|budget|low fee\b/.test(lower)) {
-    maxBudget = 2.0;
+  } else if (/\bcheap|affordable|budget|low fee|aided\b/.test(lower)) {
+    maxBudget = 0.9;
   }
 
   const priorities = [];
@@ -99,7 +96,7 @@ export function recommendSchoolsJS(schools, preferences = {}) {
 
   const docs = schools.map((s) =>
     tokenize(
-      [s.name, s.tagline, s.locality, s.city, s.type, ...(s.boards || []), ...(s.facilities || []), ...(s.highlights || [])].join(" ")
+      [s.name, s.tagline, s.locality, s.city, s.suburbanZone, s.type, ...(s.boards || []), ...(s.facilities || []), ...(s.highlights || [])].join(" ")
     )
   );
   const queryTokens = tokenize([queryText, city, board, schoolType, ...(priorities || [])].join(" "));
@@ -110,7 +107,7 @@ export function recommendSchoolsJS(schools, preferences = {}) {
     const breakdown = { budgetFit: 0, curriculumFit: 0, locationFit: 0, facilityFit: 0, qualitySignal: 0 };
 
     // 1. Budget Fit (25 pts)
-    const fee = school.fees?.annualTuitionLakhs || 2.0;
+    const fee = school.fees?.annualTuitionLakhs || 1.0;
     const budget = Number(maxFeeLakhs) || 99;
     if (budget >= 99) {
       breakdown.budgetFit = 100;
@@ -119,12 +116,12 @@ export function recommendSchoolsJS(schools, preferences = {}) {
       breakdown.budgetFit = 100;
       score += 25;
     } else {
-      const overRatio = (fee - budget) / Math.max(budget, 0.5);
+      const overRatio = (fee - budget) / Math.max(budget, 0.3);
       breakdown.budgetFit = Math.max(0, Math.round(100 - overRatio * 75));
       score += Math.max(0, 25 - overRatio * 22);
     }
 
-    // 2. Curriculum & Type Fit (25 pts)
+    // 2. Stream & College Format Fit (25 pts)
     let currPts = 0;
     if (!board || board === "Any" || school.boards.some((b) => b.toLowerCase() === board.toLowerCase())) {
       currPts += 13;
@@ -135,17 +132,17 @@ export function recommendSchoolsJS(schools, preferences = {}) {
     breakdown.curriculumFit = Math.round((currPts / 25) * 100);
     score += currPts;
 
-    // 3. Location Fit (15 pts)
+    // 3. Suburb Location Fit (15 pts)
     if (!city || city === "Anywhere" || city === "All" || school.city.toLowerCase() === city.toLowerCase()) {
       breakdown.locationFit = 100;
       score += 15;
     } else {
-      breakdown.locationFit = 20;
-      score += 3;
+      breakdown.locationFit = 25;
+      score += 3.5;
     }
 
-    // 4. Facilities & NLP TF-IDF Cosine Similarity (20 pts)
-    const facStr = (school.facilities || []).join(" ").toLowerCase();
+    // 4. Campus Facilities & NLP TF-IDF Similarity (20 pts)
+    const facStr = [...(school.facilities || []), ...(school.highlights || [])].join(" ").toLowerCase();
     let priorityHits = 0;
     if (priorities && priorities.length) {
       for (const p of priorities) {
@@ -163,7 +160,7 @@ export function recommendSchoolsJS(schools, preferences = {}) {
       score += tfidfNorm * 20;
     }
 
-    // 5. Academic & Parent Rating Quality Signal (15 pts)
+    // 5. Academic & Student Rating Quality Signal (15 pts)
     const ratingNorm = Math.min(1, Math.max(0, ((school.rating?.overall || 4.0) - 3.5) / 1.5));
     breakdown.qualitySignal = Math.round(ratingNorm * 100);
     score += ratingNorm * 15;
@@ -196,20 +193,20 @@ export function generateConversationalReply(message, schools, currentPrefs = {})
 
   const recs = recommendSchoolsJS(schools, mergedPrefs);
   const parts = [];
-  if (mergedPrefs.schoolType) parts.push(`${mergedPrefs.schoolType} schools`);
-  if (mergedPrefs.board) parts.push(`${mergedPrefs.board} curriculum`);
+  if (mergedPrefs.schoolType) parts.push(mergedPrefs.schoolType);
+  if (mergedPrefs.board) parts.push(`${mergedPrefs.board} stream`);
   if (mergedPrefs.city) parts.push(`in ${mergedPrefs.city}`);
   if (mergedPrefs.maxFeeLakhs < 99) parts.push(`within ₹${mergedPrefs.maxFeeLakhs}L/yr`);
   if (mergedPrefs.priorities.length) parts.push(`strong in ${mergedPrefs.priorities.join(", ")}`);
 
   const summary = parts.length
-    ? `I matched your profile for ${parts.join(" · ")} using TF-IDF & weighted multi-factor scoring.`
-    : "Here are the highest-scoring schools from our ML recommender based on your query:";
+    ? `Matched Mumbai suburban colleges for ${parts.join(" · ")} with official links:`
+    : "Here are the top Mumbai suburban colleges from our ML recommender with official website links:";
 
   return {
     reply: summary,
     extractedFilters: mergedPrefs,
     recommendations: recs,
-    engine: "educompass-ml-tfidf-v1",
+    engine: "educompass-mumbai-suburban-ml-v2",
   };
 }

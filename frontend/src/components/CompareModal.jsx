@@ -1,20 +1,36 @@
 import React from "react";
-import { X, Star } from "lucide-react";
+import { X, Star, ExternalLink } from "lucide-react";
 
 export default function CompareModal({ schools, onClose, onRemove }) {
   if (!schools || schools.length === 0) return null;
 
   const rows = [
-    { label: "Location", render: (s) => `${s.locality}, ${s.city}` },
-    { label: "Campus Type", render: (s) => s.type },
-    { label: "Boards", render: (s) => s.boards.join(", ") },
-    { label: "Grades", render: (s) => s.grades },
+    { label: "Suburb & Location", render: (s) => `${s.locality}, ${s.city}` },
+    {
+      label: "Official Website",
+      render: (s) =>
+        s.websiteUrl ? (
+          <a
+            href={s.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-bold hover:underline"
+          >
+            {s.websiteUrl.replace(/^https?:\/\/(www\.)?/, "")} <ExternalLink className="w-3 h-3" />
+          </a>
+        ) : (
+          "—"
+        ),
+    },
+    { label: "College Format", render: (s) => s.type },
+    { label: "Streams & Affiliation", render: (s) => s.boards.join(", ") },
+    { label: "Programs / Levels", render: (s) => s.grades },
     { label: "Annual Tuition", render: (s) => `₹${s.fees.annualTuitionLakhs}L / yr` },
     { label: "Admission Fee", render: (s) => `₹${s.fees.admissionFee.toLocaleString("en-IN")}` },
     { label: "Common Form Fee", render: (s) => `₹${s.fees.applicationFee.toLocaleString("en-IN")}` },
-    { label: "Student : Teacher", render: (s) => s.studentTeacherRatio },
-    { label: "Parent Rating", render: (s) => `★ ${s.rating.overall} (${s.rating.reviewCount} reviews)` },
-    { label: "Safety Score", render: (s) => `${s.rating.safety} / 5.0` },
+    { label: "Student : Faculty", render: (s) => s.studentTeacherRatio },
+    { label: "Rating", render: (s) => `★ ${s.rating.overall} (${s.rating.reviewCount} reviews)` },
+    { label: "Campus Acres", render: (s) => `${s.campusAcres} Acres` },
     { label: "Admission Deadline", render: (s) => `${s.admissionDeadline} (${s.admissionStatus})` },
     { label: "Key Facilities", render: (s) => s.facilities.join(", ") },
   ];

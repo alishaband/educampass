@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Sparkles, Cpu, ArrowRight, Star } from "lucide-react";
+import { Sparkles, Cpu, ArrowRight, Star, ExternalLink } from "lucide-react";
 import { api } from "../api/client";
 
 export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggleCart, cartIds }) {
@@ -7,9 +7,9 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
     city: "",
     board: "",
     schoolType: "",
-    maxFeeLakhs: 5,
+    maxFeeLakhs: 2.5,
     priorities: ["tech"],
-    queryText: "robotics smart classes sports",
+    queryText: "autonomous robotics placement ai lab",
     topK: 6,
   });
   const [results, setResults] = useState([]);
@@ -49,11 +49,11 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
               <Cpu className="w-3.5 h-3.5" /> Python + Scikit-Learn ML Matchmaker
             </span>
             <h1 className="font-display text-2xl sm:text-4xl font-bold">
-              Explainable AI School Fit Studio
+              Mumbai Suburban College AI Fit Studio
             </h1>
             <p className="text-sm text-slate-300 mt-1 max-w-2xl">
-              Tune your child’s curriculum, budget, city, and campus priorities. Our TF-IDF + weighted cosine similarity
-              model ranks schools and explains every percentage point.
+              Tune your preferred suburb, stream, budget, and campus priorities across Mumbai Suburban colleges. Our
+              TF-IDF + weighted cosine similarity model ranks matches and links directly to official websites.
             </p>
           </div>
           {engineSource && (
@@ -66,54 +66,53 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
         {/* Controls */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">City</label>
+            <label className="text-xs font-semibold text-slate-300 block mb-1">Mumbai Suburb</label>
             <select
               value={prefs.city}
               onChange={(e) => setPrefs({ ...prefs, city: e.target.value })}
               className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white"
             >
-              <option value="">Anywhere in India</option>
+              <option value="">All Mumbai Suburbs</option>
               {cities.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Board</label>
+            <label className="text-xs font-semibold text-slate-300 block mb-1">Stream / Affiliation</label>
             <select
               value={prefs.board}
               onChange={(e) => setPrefs({ ...prefs, board: e.target.value })}
               className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white"
             >
-              <option value="">Any Board</option>
+              <option value="">Any Stream</option>
               {boards.map((b) => (
                 <option key={b} value={b}>{b}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">School Format</label>
+            <label className="text-xs font-semibold text-slate-300 block mb-1">College Category</label>
             <select
               value={prefs.schoolType}
               onChange={(e) => setPrefs({ ...prefs, schoolType: e.target.value })}
               className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white"
             >
-              <option value="">All Types</option>
-              <option value="Day">Day</option>
-              <option value="Boarding">Boarding</option>
-              <option value="Day-cum-Boarding">Day-cum-Boarding</option>
-              <option value="Online">Online</option>
+              <option value="">All Categories</option>
+              <option value="Junior & Degree">Junior & Degree</option>
+              <option value="Engineering & Tech">Engineering & Tech</option>
+              <option value="Deemed University">Deemed University</option>
             </select>
           </div>
           <div>
             <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Max Annual Fee: <strong className="text-amber-300">{prefs.maxFeeLakhs >= 12 ? "No Limit" : `₹${prefs.maxFeeLakhs}L/yr`}</strong>
+              Max Annual Fee: <strong className="text-amber-300">{prefs.maxFeeLakhs >= 5 ? "No Limit" : `₹${prefs.maxFeeLakhs}L/yr`}</strong>
             </label>
             <input
               type="range"
-              min="1"
-              max="12"
-              step="0.5"
+              min="0.3"
+              max="5"
+              step="0.2"
               value={prefs.maxFeeLakhs}
               onChange={(e) => setPrefs({ ...prefs, maxFeeLakhs: Number(e.target.value) })}
               className="w-full accent-amber-400 mt-2"
@@ -125,11 +124,11 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold text-slate-300 mr-1">Priorities:</span>
             {[
-              { id: "tech", label: "STEM & Robotics" },
+              { id: "tech", label: "AI, Coding & Labs" },
+              { id: "placement", label: "Placements & Startups" },
               { id: "sports", label: "Sports & Pool" },
-              { id: "arts", label: "Arts & Music" },
-              { id: "transport", label: "Bus Transport" },
-              { id: "boarding", label: "Hostel / Boarding" },
+              { id: "arts", label: "Cultural & Media" },
+              { id: "campus", label: "Large Green Campus" },
             ].map((p) => (
               <button
                 key={p.id}
@@ -204,10 +203,22 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
                 ))}
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 mt-auto">
-                <span className="text-xs font-bold text-amber-500 flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 fill-amber-400" /> {school.rating.overall}
-                </span>
+              <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 mt-auto gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-amber-500 flex items-center gap-1">
+                    <Star className="w-3.5 h-3.5 fill-amber-400" /> {school.rating.overall}
+                  </span>
+                  {school.websiteUrl && (
+                    <a
+                      href={school.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-0.5"
+                    >
+                      Site <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
                 <div className="flex gap-2">
                   <button
                     onClick={() => onViewSchool(school)}
