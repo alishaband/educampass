@@ -1,5 +1,4 @@
-// Pure-JS ML Engine Fallback mirroring ai-service/ml_engine.py (TF-IDF + Cosine + Weighted Feature Scoring)
-// Tailored for Mumbai Suburban Colleges (Western, Central & Harbour Suburbs).
+
 
 const FACILITY_SYNONYMS = {
   sports: ["sports", "pool", "swimming", "cricket", "turf", "squash", "olympic", "ground"],

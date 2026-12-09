@@ -7,7 +7,7 @@ export async function connectDB() {
   if (initPromise) return initPromise;
 
   initPromise = (async () => {
-    const uri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/educompass";
+    const uri = process.env.MONGODB_URI || "mongodb://localhost:27017/educompass";
     try {
       await mongoose.connect(uri, { serverSelectionTimeoutMS: 2500 });
       memoryStore.connectedToMongo = true;
