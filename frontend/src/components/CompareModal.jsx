@@ -40,13 +40,13 @@ export default function CompareModal({ schools, onClose, onRemove }) {
       className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-5xl w-full max-h-[88vh] overflow-hidden flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div className="bg-white dark:bg-[#101e33] rounded-3xl max-w-5xl w-full max-h-[88vh] overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700 shadow-2xl text-slate-900 dark:text-slate-100">
         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div>
-            <h2 className="font-display text-xl font-bold">Side-by-Side School Matrix</h2>
-            <p className="text-xs text-slate-500">Objective comparison across fees, safety, boards, and facilities</p>
+            <h2 className="font-display text-xl font-bold text-[#0f2847] dark:text-white">Side-by-Side College Matrix</h2>
+            <p className="text-xs text-slate-600 dark:text-slate-300">Objective comparison across fees, ratings, streams, and facilities</p>
           </div>
-          <button onClick={onClose} className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <button onClick={onClose} className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>

@@ -235,22 +235,22 @@ export default function App() {
           <>
             {/* Unique Editorial Hero */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-6">
-              <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-indigo-950 via-slate-900 to-slate-950 text-white p-7 sm:p-11 border border-indigo-500/20 shadow-2xl">
-                <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
-                <div className="absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
+              <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-[#0c2240] via-[#153969] to-[#1e4d88] text-white p-7 sm:p-11 border border-amber-400/25 shadow-2xl">
+                <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-amber-400/15 blur-3xl pointer-events-none" />
+                <div className="absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-sky-400/15 blur-3xl pointer-events-none" />
 
                 <div className="relative z-10 max-w-3xl space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-amber-200">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-amber-300/35 text-xs font-semibold text-amber-200">
                     <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                     Mumbai Suburban Colleges · Verified Official Links & 1-Click CAF
                   </div>
-                  <h1 className="font-display text-3xl sm:text-5xl font-bold leading-[1.1] tracking-tight">
+                  <h1 className="font-display text-3xl sm:text-5xl font-bold leading-[1.1] tracking-tight text-white">
                     Your future starts at the{" "}
-                    <span className="bg-linear-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
+                    <span className="bg-linear-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
                       right college.
                     </span>
                   </h1>
-                  <p className="text-sm sm:text-base text-slate-300 max-w-2xl">
+                  <p className="text-sm sm:text-base text-slate-100 max-w-2xl leading-relaxed">
                     Discover Junior, Degree, Engineering & Autonomous colleges across Vile Parle, Andheri, Bandra,
                     Powai, Vidyavihar, Chembur, Kandivali, Malad, Borivali & Mulund — with official links and AI matching.
                   </p>
@@ -258,13 +258,13 @@ export default function App() {
                   <div className="flex flex-wrap gap-3 pt-1">
                     <button
                       onClick={() => setChatOpen(true)}
-                      className="px-5 py-2.5 rounded-xl bg-linear-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:opacity-95 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-linear-to-r from-amber-400 to-amber-300 text-[#0c2240] font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/25 hover:brightness-105 transition cursor-pointer"
                     >
                       <Sparkles className="w-4 h-4" /> Ask Nova AI Matchmaker
                     </button>
                     <button
                       onClick={() => setActiveTab("matchmaker")}
-                      className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm flex items-center gap-2 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm flex items-center gap-2 transition cursor-pointer"
                     >
                       <SlidersHorizontal className="w-4 h-4" /> Open Fit Studio
                     </button>
@@ -272,17 +272,17 @@ export default function App() {
                 </div>
 
                 {/* Live Platform Strip */}
-                <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/10 text-xs">
+                <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/20 text-xs">
                   <div>
-                    <div className="text-slate-400">Mumbai colleges </div>
-                    <div className="text-lg font-extrabold">{schools.length} Colleges</div>
+                    <div className="text-blue-100/85 font-medium">Mumbai Colleges</div>
+                    <div className="text-lg font-extrabold text-white">{schools.length} Colleges</div>
                   </div>
                   <div>
-                    <div className="text-slate-400">Official College Links</div>
+                    <div className="text-blue-100/85 font-medium">Official College Links</div>
                     <div className="text-lg font-extrabold text-emerald-300">Direct Verified</div>
                   </div>
                   <div>
-                    <div className="text-slate-400">AI Recommender</div>
+                    <div className="text-blue-100/85 font-medium">AI Recommender</div>
                     <div className="text-lg font-extrabold text-amber-300">TF-IDF + ML</div>
                   </div>
                 </div>
@@ -291,18 +291,18 @@ export default function App() {
 
             {/* Filter & Search Bar */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
-              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+              <div className="bg-white dark:bg-[#101e33] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-sm space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   {/* Campus Type Tabs */}
-                  <div className="inline-flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                  <div className="inline-flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl">
                     {["All", "Junior & Degree", "Engineering & Tech", "Deemed University"].map((t) => (
                       <button
                         key={t}
                         onClick={() => setFilters((f) => ({ ...f, type: t }))}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                           filters.type === t
-                            ? "bg-indigo-600 text-white shadow-xs"
-                            : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                            ? "bg-[#153b6e] text-white shadow-xs"
+                            : "text-slate-700 dark:text-slate-200 hover:text-[#0f2847] dark:hover:text-white"
                         }`}
                       >
                         {t}
@@ -310,27 +310,27 @@ export default function App() {
                     ))}
                   </div>
 
-                  <span className="text-xs font-semibold text-slate-500">
-                    Showing <strong>{schools.length}</strong> Mumbai  colleges
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    Showing <strong className="text-[#0f2847] dark:text-white">{schools.length}</strong> Mumbai colleges
                   </span>
                 </div>
 
                 {/* Search & Selectors */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
                   <div className="lg:col-span-2 relative">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       value={filters.q}
                       onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
                       placeholder="Search Mithibai, SPIT, Andheri, B.Tech, BMS..."
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:border-indigo-500"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 text-sm outline-none focus:border-[#153b6e] dark:focus:border-amber-400"
                     />
                   </div>
 
                   <select
                     value={filters.city}
                     onChange={(e) => setFilters((f) => ({ ...f, city: e.target.value }))}
-                    className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
                   >
                     <option value="All">All Suburbs</option>
                     {facets.cities.map((c) => (
@@ -341,7 +341,7 @@ export default function App() {
                   <select
                     value={filters.board}
                     onChange={(e) => setFilters((f) => ({ ...f, board: e.target.value }))}
-                    className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
                   >
                     <option value="All">All Streams</option>
                     {facets.boards.map((b) => (
@@ -352,7 +352,7 @@ export default function App() {
                   <select
                     value={filters.maxFee}
                     onChange={(e) => setFilters((f) => ({ ...f, maxFee: e.target.value }))}
-                    className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
                   >
                     <option value="99">Any Annual Fee</option>
                     <option value="0.5">Up to ₹50k/yr</option>
@@ -364,7 +364,7 @@ export default function App() {
                   <select
                     value={filters.sort}
                     onChange={(e) => setFilters((f) => ({ ...f, sort: e.target.value }))}
-                    className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
                   >
                     <option value="rating">Sort: Top Rated</option>
                     <option value="fee_asc">Fee: Low to High</option>
@@ -382,13 +382,13 @@ export default function App() {
                   ))}
                 </div>
               ) : schools.length === 0 ? (
-                <div className="p-12 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-3">
-                  <p className="text-sm text-slate-500">No schools matched those exact filters.</p>
+                <div className="p-12 rounded-3xl bg-white dark:bg-[#101e33] border border-slate-200 dark:border-slate-700/80 text-center space-y-3">
+                  <p className="text-sm text-slate-600 dark:text-slate-300">No colleges matched those exact filters.</p>
                   <button
                     onClick={() =>
                       setFilters({ type: "All", q: "", city: "All", board: "All", maxFee: "99", status: "All", sort: "rating" })
                     }
-                    className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#153b6e] hover:bg-[#0f2847] text-white text-xs font-bold cursor-pointer"
                   >
                     Reset Filters
                   </button>
@@ -413,14 +413,14 @@ export default function App() {
               )}
 
               {/* Free 1-on-1 Admissions Counseling Section */}
-              <div className="mt-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm grid lg:grid-cols-5 gap-6 items-center">
+              <div className="mt-10 rounded-3xl bg-white dark:bg-[#101e33] border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm grid lg:grid-cols-5 gap-6 items-center">
                 <div className="lg:col-span-2 space-y-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                     <PhoneCall className="w-3.5 h-3.5" /> Free 1-on-1 Expert Guidance
                   </span>
-                  <h2 className="font-display text-2xl font-bold">Need help shortlisting?</h2>
-                  <p className="text-xs sm:text-sm text-slate-500">
-                    Book a free callback with an EduCompass admissions advisor for age criteria checks, fee waivers,
+                  <h2 className="font-display text-2xl font-bold text-[#0f2847] dark:text-white">Need help shortlisting?</h2>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    Book a free callback with an EduCompass admissions advisor for cut-off checks, fee waivers,
                     and interview prep.
                   </p>
                 </div>
@@ -430,20 +430,20 @@ export default function App() {
                     required
                     value={counseling.parentName}
                     onChange={(e) => setCounseling({ ...counseling, parentName: e.target.value })}
-                    placeholder="Parent full name"
-                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    placeholder="Parent / Student full name"
+                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 text-sm"
                   />
                   <input
                     required
                     value={counseling.phone}
                     onChange={(e) => setCounseling({ ...counseling, phone: e.target.value })}
                     placeholder="Phone (+91...)"
-                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 text-sm"
                   />
                   <select
                     value={counseling.city}
                     onChange={(e) => setCounseling({ ...counseling, city: e.target.value })}
-                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
                   >
                     {["Vile Parle", "Andheri", "Bandra", "Powai", "Vidyavihar", "Chembur", "Kandivali", "Malad", "Borivali", "Mulund"].map(
                       (c) => (
@@ -454,20 +454,20 @@ export default function App() {
                   <select
                     value={counseling.targetClass}
                     onChange={(e) => setCounseling({ ...counseling, targetClass: e.target.value })}
-                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
                   >
                     {["FYJC (11th) / UG", "B.Com / BMS / BAF", "B.Sc / IT / CS", "B.Tech / MHT-CET", "M.Sc / MBA"].map((cl) => (
                       <option key={cl} value={cl}>{cl}</option>
                     ))}
                   </select>
                   <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                       {counselingStatus && <CheckCircle2 className="w-4 h-4" />}
                       {counselingStatus}
                     </span>
                     <button
                       type="submit"
-                      className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-[#153b6e] hover:bg-[#0f2847] text-white text-sm font-bold flex items-center gap-1.5 cursor-pointer"
                     >
                       Book Free Counseling <ArrowRight className="w-4 h-4" />
                     </button>
@@ -521,14 +521,15 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-200 dark:border-slate-800 bg-[#f8f6f0]/80 dark:bg-[#091322]/80 py-6 text-center text-xs text-slate-600 dark:text-slate-300">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3">
-          <span className="flex items-center gap-1.5 font-semibold">
-            <GraduationCap className="w-4 h-4 text-indigo-600" />
-            EduCompass
+          <span className="flex items-center gap-1.5 font-semibold text-[#0f2847] dark:text-white">
+            <GraduationCap className="w-4 h-4 text-[#153b6e] dark:text-amber-400" />
+            EduCompass · Mumbai Suburban College Portal
           </span>
-          <span className="flex items-center gap-1">
-            <ShieldCheck className="w-4 h-4 text-emerald-500" />
+          <span className="flex items-center gap-1 text-slate-600 dark:text-slate-300">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            Verified Official College Admissions Directory
           </span>
         </div>
       </footer>

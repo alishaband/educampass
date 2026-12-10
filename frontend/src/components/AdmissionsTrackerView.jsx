@@ -12,16 +12,16 @@ export default function AdmissionsTrackerView({ user, applications, onAdvanceSta
   if (!user) {
     return (
       <section className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
-        <div className="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 flex items-center justify-center mx-auto">
+        <div className="w-14 h-14 rounded-2xl bg-[#e9eff8] dark:bg-[#193052] text-[#153b6e] dark:text-amber-300 flex items-center justify-center mx-auto">
           <FileCheck2 className="w-7 h-7" />
         </div>
-        <h2 className="font-display text-2xl font-bold">Unified Admissions Tracker</h2>
-        <p className="text-sm text-slate-500">
-          Sign in with your parent account to view your applications, payment receipts, and interview updates.
+        <h2 className="font-display text-2xl font-bold text-[#0f2847] dark:text-white">Unified Admissions Tracker</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-300">
+          Sign in with your account to view your college applications, payment receipts, and interview updates.
         </p>
         <button
           onClick={onOpenAuth}
-          className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#153b6e] hover:bg-[#0f2847] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer"
         >
           <LogIn className="w-4 h-4" /> Sign In to View Applications
         </button>
@@ -33,30 +33,30 @@ export default function AdmissionsTrackerView({ user, applications, onAdvanceSta
     <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold">Admissions Tracker</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0f2847] dark:text-white">Admissions Tracker</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
             Track applications for {user.name} · {applications.length} Common Application(s)
           </p>
         </div>
         <button
           onClick={onGoDiscover}
-          className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-[#153b6e] hover:bg-[#0f2847] text-white text-xs font-bold cursor-pointer"
         >
-          + Apply to More Schools
+          + Apply to More Colleges
         </button>
       </div>
 
       {applications.length === 0 ? (
-        <div className="p-10 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
-          <p className="text-sm text-slate-500">
-            You haven’t submitted a Common Application Form yet. Add schools to your CAF cart and complete checkout
+        <div className="p-10 rounded-3xl bg-white dark:bg-[#101e33] border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            You haven’t submitted a Common Application Form yet. Add colleges to your CAF cart and complete checkout
             to track their progress here.
           </p>
           <button
             onClick={onGoDiscover}
-            className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#0f2847] dark:bg-white text-white dark:text-[#0f2847] text-xs font-bold cursor-pointer"
           >
-            Browse Schools
+            Browse Colleges
           </button>
         </div>
       ) : (
@@ -64,14 +64,14 @@ export default function AdmissionsTrackerView({ user, applications, onAdvanceSta
           {applications.map((application) => (
             <div
               key={application._id}
-              className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4"
+              className="rounded-3xl bg-white dark:bg-[#101e33] border border-slate-200 dark:border-slate-700/80 p-6 shadow-sm space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                  <span className="text-xs font-bold text-[#153b6e] dark:text-amber-300">
                     {application.applicationNumber}
                   </span>
-                  <h3 className="font-bold text-lg">
+                  <h3 className="font-bold text-lg text-[#0f2847] dark:text-white">
                     {application.studentDetails.studentName} · {application.studentDetails.targetGrade}
                   </h3>
                 </div>
@@ -92,8 +92,8 @@ export default function AdmissionsTrackerView({ user, applications, onAdvanceSta
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <div className="font-bold text-sm">{school.name}</div>
-                          <div className="text-xs text-slate-500">{school.city}</div>
+                          <div className="font-bold text-sm text-[#0f2847] dark:text-white">{school.name}</div>
+                          <div className="text-xs text-slate-600 dark:text-slate-300">{school.city}</div>
                         </div>
                         {school.status !== "Offer Received" && (
                           <button

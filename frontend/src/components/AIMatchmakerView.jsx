@@ -42,22 +42,22 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="rounded-3xl p-6 sm:p-8 bg-linear-to-br from-indigo-950 via-slate-900 to-violet-950 text-white border border-indigo-500/30 shadow-xl">
+      <div className="rounded-3xl p-6 sm:p-8 bg-linear-to-br from-[#0c2240] via-[#153969] to-[#1e4d88] text-white border border-amber-400/25 shadow-xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 mb-3">
-              <Cpu className="w-3.5 h-3.5" /> Python + Scikit-Learn ML Matchmaker
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 border border-amber-300/35 text-amber-200 mb-3">
+              <Cpu className="w-3.5 h-3.5 text-amber-300" /> Python + Scikit-Learn ML Matchmaker
             </span>
-            <h1 className="font-display text-2xl sm:text-4xl font-bold">
+            <h1 className="font-display text-2xl sm:text-4xl font-bold text-white">
               Mumbai College AI Fit Studio
             </h1>
-            <p className="text-sm text-slate-300 mt-1 max-w-2xl">
+            <p className="text-sm text-slate-100 mt-1 max-w-2xl">
               Tune your preferred suburb, stream, budget, and campus priorities across Mumbai Suburban colleges. Our
               TF-IDF + weighted cosine similarity model ranks matches and links directly to official websites.
             </p>
           </div>
           {engineSource && (
-            <div className="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs">
+            <div className="px-3.5 py-2 rounded-xl bg-white/15 border border-white/25 text-xs text-white">
               Active Engine: <strong className="text-emerald-300">{engineSource}</strong>
             </div>
           )}
@@ -66,11 +66,11 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
         {/* Controls */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Mumbai Suburb</label>
+            <label className="text-xs font-semibold text-blue-100 block mb-1">Mumbai Suburb</label>
             <select
               value={prefs.city}
               onChange={(e) => setPrefs({ ...prefs, city: e.target.value })}
-              className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#0a1b33] border border-white/20 text-sm text-white"
             >
               <option value="">All Mumbai Suburbs</option>
               {cities.map((c) => (
@@ -79,11 +79,11 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Stream / Affiliation</label>
+            <label className="text-xs font-semibold text-blue-100 block mb-1">Stream / Affiliation</label>
             <select
               value={prefs.board}
               onChange={(e) => setPrefs({ ...prefs, board: e.target.value })}
-              className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#0a1b33] border border-white/20 text-sm text-white"
             >
               <option value="">Any Stream</option>
               {boards.map((b) => (
@@ -92,11 +92,11 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">College Category</label>
+            <label className="text-xs font-semibold text-blue-100 block mb-1">College Category</label>
             <select
               value={prefs.schoolType}
               onChange={(e) => setPrefs({ ...prefs, schoolType: e.target.value })}
-              className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#0a1b33] border border-white/20 text-sm text-white"
             >
               <option value="">All Categories</option>
               <option value="Junior & Degree">Junior & Degree</option>
@@ -163,23 +163,23 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
           return (
             <div
               key={school._id}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col gap-4 shadow-sm"
+              className="bg-white dark:bg-[#101e33] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 flex flex-col gap-4 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                  <span className="text-[11px] font-bold text-[#153b6e] dark:text-amber-300">
                     RANK #{idx + 1} · TF-IDF {tfidfSimilarity}
                   </span>
-                  <h3 className="font-bold text-base text-slate-900 dark:text-white mt-0.5">{school.name}</h3>
-                  <p className="text-xs text-slate-500">
+                  <h3 className="font-bold text-base text-[#0f2847] dark:text-white mt-0.5">{school.name}</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {school.locality}, {school.city} · ₹{school.fees.annualTuitionLakhs}L/yr
                   </p>
                 </div>
-                <div className="shrink-0 w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 flex flex-col items-center justify-center">
-                  <span className="text-base font-extrabold text-indigo-600 dark:text-indigo-400 leading-none">
+                <div className="shrink-0 w-14 h-14 rounded-2xl bg-[#eef3fa] dark:bg-[#193052] border border-[#cfddf0] dark:border-[#294775] flex flex-col items-center justify-center">
+                  <span className="text-base font-extrabold text-[#153b6e] dark:text-amber-300 leading-none">
                     {matchPercent}%
                   </span>
-                  <span className="text-[9px] font-bold uppercase text-slate-500">Match</span>
+                  <span className="text-[9px] font-bold uppercase text-slate-600 dark:text-slate-300">Match</span>
                 </div>
               </div>
 
@@ -187,14 +187,14 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
               <div className="space-y-2 text-xs">
                 {[
                   { label: "Budget Fit", val: breakdown.budgetFit, color: "bg-emerald-500" },
-                  { label: "Board & Format", val: breakdown.curriculumFit, color: "bg-indigo-500" },
-                  { label: "Facilities & NLP", val: breakdown.facilityFit, color: "bg-violet-500" },
+                  { label: "Stream & Format", val: breakdown.curriculumFit, color: "bg-[#153b6e] dark:bg-sky-400" },
+                  { label: "Facilities & NLP", val: breakdown.facilityFit, color: "bg-blue-600" },
                   { label: "Location", val: breakdown.locationFit, color: "bg-amber-500" },
                 ].map((bar) => (
                   <div key={bar.label}>
-                    <div className="flex justify-between text-[11px] text-slate-500 mb-0.5">
+                    <div className="flex justify-between text-[11px] text-slate-600 dark:text-slate-300 mb-0.5">
                       <span>{bar.label}</span>
-                      <span className="font-bold text-slate-700 dark:text-slate-300">{bar.val}%</span>
+                      <span className="font-bold text-slate-800 dark:text-white">{bar.val}%</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                       <div className={`h-full ${bar.color}`} style={{ width: `${bar.val}%` }} />
@@ -205,7 +205,7 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
 
               <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 mt-auto gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-amber-500 flex items-center gap-1">
+                  <span className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
                     <Star className="w-3.5 h-3.5 fill-amber-400" /> {school.rating.overall}
                   </span>
                   {school.websiteUrl && (
@@ -213,7 +213,7 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
                       href={school.websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-0.5"
+                      className="text-[11px] font-bold text-[#153b6e] dark:text-sky-300 hover:underline inline-flex items-center gap-0.5"
                     >
                       Site <ExternalLink className="w-3 h-3" />
                     </a>
@@ -222,14 +222,14 @@ export default function AIMatchmakerView({ cities, boards, onViewSchool, onToggl
                 <div className="flex gap-2">
                   <button
                     onClick={() => onViewSchool(school)}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     Inspect
                   </button>
                   <button
                     onClick={() => onToggleCart(school._id)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer ${
-                      inCart ? "bg-emerald-600 text-white" : "bg-indigo-600 text-white"
+                      inCart ? "bg-emerald-600 text-white" : "bg-[#153b6e] hover:bg-[#0f2847] text-white"
                     }`}
                   >
                     {inCart ? "In CAF" : "Apply"} <ArrowRight className="w-3 h-3" />

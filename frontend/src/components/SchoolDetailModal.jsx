@@ -84,10 +84,10 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
       className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div className="bg-white dark:bg-[#101e33] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700 shadow-2xl text-slate-900 dark:text-slate-100">
         <div
           className="p-6 text-white relative"
-          style={{ background: `linear-gradient(135deg, ${school.themeColor || "#4f46e5"}, #0f172a)` }}
+          style={{ background: `linear-gradient(135deg, ${school.themeColor || "#153b6e"}, #0c2240)` }}
         >
           <button
             onClick={onClose}
@@ -430,7 +430,7 @@ export default function SchoolDetailModal({ school, inCart, onToggleCart, onClos
             className={`px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition cursor-pointer ${
               inCart
                 ? "bg-emerald-600 text-white"
-                : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20"
+                : "bg-[#153b6e] hover:bg-[#0f2847] text-white shadow-md shadow-slate-900/20"
             }`}
           >
             {inCart ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}

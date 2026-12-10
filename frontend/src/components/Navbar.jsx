@@ -32,26 +32,26 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#faf8f5]/90 dark:bg-[#0b101b]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200/90 dark:border-slate-800 bg-[#f8f6f0]/95 dark:bg-[#091322]/95 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <button
           onClick={() => setActiveTab("discover")}
           className="flex items-center gap-2.5 text-left group cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-xl bg-linear-to-br from-indigo-600 via-violet-600 to-amber-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+          <div className="w-9 h-9 rounded-xl bg-linear-to-br from-[#0f2847] via-[#1b467d] to-amber-600 text-white flex items-center justify-center shadow-md shadow-slate-900/20 group-hover:scale-105 transition">
             <Compass className="w-5 h-5" />
           </div>
           <div>
-            <span className="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white block leading-none">
+            <span className="font-display font-bold text-lg tracking-tight text-[#0f2847] dark:text-white block leading-none">
               EduCompass
             </span>
-            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
               Mumbai Suburban Colleges
             </span>
           </div>
         </button>
 
-        <nav className="hidden md:flex items-center gap-1 bg-slate-100/90 dark:bg-slate-800/70 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
+        <nav className="hidden md:flex items-center gap-1 bg-slate-200/70 dark:bg-[#101e33] p-1 rounded-xl border border-slate-300/70 dark:border-slate-700/80">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -61,8 +61,8 @@ export default function Navbar({
                 onClick={() => setActiveTab(item.id)}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer ${
                   active
-                    ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm"
-                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-white dark:bg-[#193052] text-[#0f2847] dark:text-amber-300 shadow-sm"
+                    : "text-slate-700 dark:text-slate-300 hover:text-[#0f2847] dark:hover:text-white"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -91,7 +91,7 @@ export default function Navbar({
 
           <button
             onClick={onOpenCart}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/20 transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#153b6e] hover:bg-[#0f2847] text-white shadow-sm shadow-slate-900/20 transition cursor-pointer"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>Apply ({cartCount})</span>
@@ -146,8 +146,8 @@ export default function Navbar({
               onClick={() => setActiveTab(item.id)}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
                 active
-                  ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400"
-                  : "text-slate-500 dark:text-slate-400"
+                  ? "bg-[#e9eff8] dark:bg-[#193052] text-[#0f2847] dark:text-amber-300"
+                  : "text-slate-600 dark:text-slate-300"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />

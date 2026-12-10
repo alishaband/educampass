@@ -143,18 +143,18 @@ export default function AIChatWidget({ open, setOpen, onViewSchool, onApplyFilte
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white font-bold text-sm shadow-xl shadow-indigo-500/30 hover:scale-105 transition cursor-pointer"
+          className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-linear-to-r from-[#0c2240] via-[#153969] to-[#1e4d88] text-white font-bold text-sm shadow-xl shadow-slate-900/30 border border-amber-400/30 hover:scale-105 transition cursor-pointer"
         >
-          <Bot className="w-5 h-5" />
+          <Bot className="w-5 h-5 text-amber-300" />
           <span>Ask Nova AI</span>
           <span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping" />
         </button>
       )}
 
       {open && (
-        <div className="fixed bottom-4 right-4 z-50 w-[min(410px,calc(100vw-2rem))] h-[min(600px,82vh)] bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+        <div className="fixed bottom-4 right-4 z-50 w-[min(410px,calc(100vw-2rem))] h-[min(600px,82vh)] bg-white dark:bg-[#101e33] rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="px-4 py-3.5 bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-between">
+          <div className="px-4 py-3.5 bg-linear-to-r from-[#0c2240] via-[#153969] to-[#1e4d88] text-white flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
                 <Bot className="w-5 h-5" />
@@ -310,12 +310,12 @@ export default function AIChatWidget({ open, setOpen, onViewSchool, onApplyFilte
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask: Commerce in Vile Parle under ₹0.6L..."
-              className="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm outline-none focus:border-indigo-500"
+              className="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 text-xs sm:text-sm outline-none focus:border-[#153b6e]"
             />
             <button
               type="submit"
               disabled={loading}
-              className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#153b6e] hover:bg-[#0f2847] text-white disabled:opacity-50 cursor-pointer"
             >
               <Send className="w-4 h-4" />
             </button>

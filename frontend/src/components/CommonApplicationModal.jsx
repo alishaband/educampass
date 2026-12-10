@@ -122,21 +122,21 @@ export default function CommonApplicationModal({
       className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={(e) => e.target === e.currentTarget && resetAndClose()}
     >
-      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div className="bg-white dark:bg-[#101e33] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700 shadow-2xl text-slate-900 dark:text-slate-100">
         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div>
-            <h2 className="font-display text-xl font-bold">
+            <h2 className="font-display text-xl font-bold text-[#0f2847] dark:text-white">
               {step === 1 && "Common Application Form (CAF)"}
               {step === 2 && "EduCompass Secure Payment Gateway"}
               {step === 3 && "Application & Payment Confirmed"}
             </h2>
-            <p className="text-xs text-slate-500">
-              {step === 1 && "Fill child details once — apply to multiple schools in one checkout"}
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              {step === 1 && "Fill student details once — apply to multiple colleges in one checkout"}
               {step === 2 && `Order ${orderInfo?.orderId} · HMAC-SHA256 Verified Sandbox`}
               {step === 3 && `Receipt #${receipt?.receiptNumber}`}
             </p>
           </div>
-          <button onClick={resetAndClose} className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <button onClick={resetAndClose} className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -281,7 +281,7 @@ export default function CommonApplicationModal({
                 <button
                   type="submit"
                   disabled={loading || selectedSchools.length === 0}
-                  className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[#153b6e] hover:bg-[#0f2847] text-white font-bold text-sm disabled:opacity-50 cursor-pointer"
                 >
                   {loading ? "Creating Order..." : user ? "Proceed to Payment Gateway" : "Sign In to Pay"}
                 </button>
