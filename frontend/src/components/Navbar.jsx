@@ -5,18 +5,15 @@ import {
   Scale,
   FileCheck2,
   Heart,
-  Sun,
-  Moon,
   LogIn,
   LogOut,
   ShoppingBag,
 } from "lucide-react";
+import BrandMark from "./BrandMark";
 
 export default function Navbar({
   activeTab,
   setActiveTab,
-  darkMode,
-  setDarkMode,
   user,
   onOpenAuth,
   onLogout,
@@ -38,12 +35,12 @@ export default function Navbar({
           onClick={() => setActiveTab("discover")}
           className="flex items-center gap-2.5 text-left group cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-xl bg-linear-to-br from-[#0f2847] via-[#1b467d] to-amber-600 text-white flex items-center justify-center shadow-md shadow-slate-900/20 group-hover:scale-105 transition">
-            <Compass className="w-5 h-5" />
+          <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#0f2847] via-[#1b467d] to-[#0d3f72] text-white flex items-center justify-center shadow-md shadow-slate-900/20 group-hover:scale-105 transition">
+            <BrandMark className="w-7 h-7" />
           </div>
           <div>
             <span className="font-display font-bold text-lg tracking-tight text-[#0f2847] dark:text-white block leading-none">
-              EduCompass
+              EduCampus
             </span>
             <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
               Mumbai Suburban Colleges
@@ -95,14 +92,6 @@ export default function Navbar({
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>Apply ({cartCount})</span>
-          </button>
-
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            aria-label="Toggle theme"
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-          >
-            {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
           </button>
 
           {user ? (

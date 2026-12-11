@@ -9,6 +9,12 @@ import {
   GraduationCap,
   SlidersHorizontal,
   ArrowRight,
+  Rocket,
+  Palette,
+  FlaskConical,
+  Trophy,
+  Bot,
+  BrainCircuit,
 } from "lucide-react";
 import { api, setToken } from "./api/client";
 import Navbar from "./components/Navbar";
@@ -20,10 +26,42 @@ import AIMatchmakerView from "./components/AIMatchmakerView";
 import CommonApplicationModal from "./components/CommonApplicationModal";
 import AdmissionsTrackerView from "./components/AdmissionsTrackerView";
 import AuthModal from "./components/AuthModal";
+import LandingIntro from "./components/LandingIntro";
+
+const CAMPUS_QUESTS = [
+  {
+    label: "Build & invent",
+    query: "Engineering",
+    detail: "Robots, gadgets & big ideas",
+    icon: Rocket,
+    color: "from-sky-100 to-blue-50 text-blue-700 dark:from-sky-950/60 dark:to-blue-950/40 dark:text-sky-200",
+  },
+  {
+    label: "Make & create",
+    query: "Arts",
+    detail: "Art, stories & performances",
+    icon: Palette,
+    color: "from-fuchsia-100 to-pink-50 text-fuchsia-700 dark:from-fuchsia-950/60 dark:to-pink-950/40 dark:text-pink-200",
+  },
+  {
+    label: "Explore & discover",
+    query: "Science",
+    detail: "Experiments & how things work",
+    icon: FlaskConical,
+    color: "from-emerald-100 to-teal-50 text-emerald-700 dark:from-emerald-950/60 dark:to-teal-950/40 dark:text-emerald-200",
+  },
+  {
+    label: "Lead & dream big",
+    query: "Commerce",
+    detail: "Teamwork, ideas & future founders",
+    icon: Trophy,
+    color: "from-amber-100 to-orange-50 text-amber-700 dark:from-amber-950/60 dark:to-orange-950/40 dark:text-amber-200",
+  },
+];
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("discover");
-  const [darkMode, setDarkMode] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
 
   // Data state
   const [schools, setSchools] = useState([]);
@@ -65,10 +103,6 @@ export default function App() {
     targetClass: "FYJC (11th) / UG",
   });
   const [counselingStatus, setCounselingStatus] = useState("");
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-  }, [darkMode]);
 
   // Initial load: schools and current JWT session
   useEffect(() => {
@@ -206,13 +240,19 @@ export default function App() {
     [schools, cartIds]
   );
 
+  if (showIntro) {
+    return (
+      <LandingIntro
+        onStart={() => setShowIntro(false)}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
         user={user}
         onOpenAuth={() => setAuthOpen(true)}
         onLogout={handleLogout}
@@ -234,40 +274,70 @@ export default function App() {
         {activeTab === "discover" && (
           <>
             {/* Unique Editorial Hero */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-6">
-              <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-[#0c2240] via-[#153969] to-[#1e4d88] text-white p-7 sm:p-11 border border-amber-400/25 shadow-2xl">
-                <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-amber-400/15 blur-3xl pointer-events-none" />
-                <div className="absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-sky-400/15 blur-3xl pointer-events-none" />
+            <section id="about-us" className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-6 scroll-mt-24">
+              <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-[#55a8dc] via-[#3f91c9] to-[#71b9df] text-white p-7 sm:p-11 border border-white/35 shadow-xl shadow-sky-900/10">
+                <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/20 blur-3xl pointer-events-none" />
+                <div className="absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-amber-200/15 blur-3xl pointer-events-none" />
+                <div className="absolute inset-0 opacity-20 pointer-events-none" aria-hidden="true"
+                  style={{ backgroundImage: "radial-gradient(circle at 20% 30%, #fff 1px, transparent 1px), radial-gradient(circle at 80% 18%, #facc15 1px, transparent 1px)", backgroundSize: "42px 42px, 58px 58px" }}
+                />
 
-                <div className="relative z-10 max-w-3xl space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-amber-300/35 text-xs font-semibold text-amber-200">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                    Mumbai Suburban Colleges · Verified Official Links & 1-Click CAF
+                <div className="relative z-10 grid lg:grid-cols-[minmax(0,1fr)_310px] gap-8 items-center">
+                  <div className="max-w-3xl space-y-4">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-amber-300/35 text-xs font-semibold text-amber-200">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                      Mumbai Suburban Colleges · Verified Official Links & 1-Click CAF
+                    </div>
+                    <h1 className="font-display text-3xl sm:text-5xl font-bold leading-[1.1] tracking-tight text-white">
+                      Your future starts at the{" "}
+                      <span className="bg-linear-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
+                        right college.
+                      </span>
+                    </h1>
+                    <p className="text-sm sm:text-base text-slate-100 max-w-2xl leading-relaxed">
+                      Discover Junior, Degree, Engineering & Autonomous colleges across Vile Parle, Andheri, Bandra,
+                      Powai, Vidyavihar, Chembur, Kandivali, Malad, Borivali & Mulund — with official links and AI matching.
+                    </p>
+
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      <button
+                        onClick={() => setChatOpen(true)}
+                        className="px-5 py-2.5 rounded-xl bg-linear-to-r from-amber-400 to-amber-300 text-[#0c2240] font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/25 hover:-translate-y-0.5 hover:brightness-105 transition cursor-pointer"
+                      >
+                        <Sparkles className="w-4 h-4" /> Ask Nova AI Matchmaker
+                      </button>
+                      <button
+                        onClick={() => setActiveTab("matchmaker")}
+                        className="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm flex items-center gap-2 transition cursor-pointer"
+                      >
+                        <SlidersHorizontal className="w-4 h-4" /> Open Fit Studio
+                      </button>
+                    </div>
                   </div>
-                  <h1 className="font-display text-3xl sm:text-5xl font-bold leading-[1.1] tracking-tight text-white">
-                    Your future starts at the{" "}
-                    <span className="bg-linear-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
-                      right college.
-                    </span>
-                  </h1>
-                  <p className="text-sm sm:text-base text-slate-100 max-w-2xl leading-relaxed">
-                    Discover Junior, Degree, Engineering & Autonomous colleges across Vile Parle, Andheri, Bandra,
-                    Powai, Vidyavihar, Chembur, Kandivali, Malad, Borivali & Mulund — with official links and AI matching.
-                  </p>
 
-                  <div className="flex flex-wrap gap-3 pt-1">
-                    <button
-                      onClick={() => setChatOpen(true)}
-                      className="px-5 py-2.5 rounded-xl bg-linear-to-r from-amber-400 to-amber-300 text-[#0c2240] font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/25 hover:brightness-105 transition cursor-pointer"
-                    >
-                      <Sparkles className="w-4 h-4" /> Ask Nova AI Matchmaker
-                    </button>
-                    <button
-                      onClick={() => setActiveTab("matchmaker")}
-                      className="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm flex items-center gap-2 transition cursor-pointer"
-                    >
-                      <SlidersHorizontal className="w-4 h-4" /> Open Fit Studio
-                    </button>
+                  <div className="relative mx-auto w-full max-w-77.5 rounded-4xl border border-white/40 bg-white/18 p-5 shadow-xl shadow-sky-900/10 backdrop-blur-sm">
+                    <div className="flex items-center gap-3">
+                      <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-violet-400 to-blue-500 shadow-lg shadow-violet-950/30">
+                        <Bot className="h-9 w-9 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-widest text-amber-300">AI Explorer</p>
+                        <h2 className="font-display text-xl font-bold">Meet Nova!</h2>
+                        <p className="text-xs text-blue-100">Your friendly college guide</p>
+                      </div>
+                    </div>
+                    <div className="mt-4 rounded-2xl bg-white p-4 text-[#071a35] shadow-lg">
+                      <div className="flex items-center gap-2 text-xs font-extrabold text-violet-700">
+                        <BrainCircuit className="h-4 w-4" />
+                        Ready for your quest
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed">Tell Nova what you enjoy and get a kid-friendly college shortlist.</p>
+                    </div>
+                    <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[10px] font-bold text-white">
+                      <span className="rounded-xl bg-blue-400/20 px-2 py-2">Explore</span>
+                      <span className="rounded-xl bg-violet-400/20 px-2 py-2">Learn</span>
+                      <span className="rounded-xl bg-amber-300/20 px-2 py-2">Grow</span>
+                    </div>
                   </div>
                 </div>
 
@@ -289,8 +359,63 @@ export default function App() {
               </div>
             </section>
 
+            <section id="campus-quest" className="max-w-7xl mx-auto px-4 sm:px-6 pb-6 scroll-mt-24" aria-labelledby="campus-quest-title">
+              <div className="relative overflow-hidden rounded-3xl border border-violet-200 dark:border-violet-900/70 bg-linear-to-br from-violet-50 via-white to-amber-50 dark:from-[#17172f] dark:via-[#101e33] dark:to-[#292116] p-5 sm:p-7">
+                <div className="absolute -right-8 -top-10 text-8xl opacity-10 rotate-12 pointer-events-none" aria-hidden="true">
+                  ✨
+                </div>
+                <div className="relative">
+                  <div className="flex items-start gap-3 mb-4">
+                    <div className="w-11 h-11 shrink-0 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-lg shadow-violet-600/20">
+                      <Sparkles className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+                        A little explorer quest
+                      </p>
+                      <h2 id="campus-quest-title" className="font-display text-xl sm:text-2xl font-bold text-[#0f2847] dark:text-white">
+                        What do you love to do?
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                        Pick a curiosity to find colleges with matching subjects. You can change your filters anytime.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {CAMPUS_QUESTS.map(({ label, query, detail, icon: Icon, color }) => (
+                      <button
+                        key={query}
+                        type="button"
+                        onClick={() =>
+                          setFilters({
+                            type: "All",
+                            q: query,
+                            city: "All",
+                            board: "All",
+                            maxFee: "99",
+                            status: "All",
+                            sort: "rating",
+                          })
+                        }
+                        className={`group flex items-center gap-3 rounded-2xl bg-linear-to-br ${color} p-4 text-left border border-white/80 dark:border-white/10 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600`}
+                      >
+                        <span className="w-10 h-10 shrink-0 rounded-xl bg-white/80 dark:bg-black/15 flex items-center justify-center group-hover:rotate-6 transition-transform">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </span>
+                        <span>
+                          <span className="block text-sm font-extrabold">{label}</span>
+                          <span className="block text-[11px] mt-0.5 opacity-80">{detail}</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
             {/* Filter & Search Bar */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
+            <section id="college-gallery" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-5 scroll-mt-24">
               <div className="bg-white dark:bg-[#101e33] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-sm space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   {/* Campus Type Tabs */}
@@ -413,14 +538,14 @@ export default function App() {
               )}
 
               {/* Free 1-on-1 Admissions Counseling Section */}
-              <div className="mt-10 rounded-3xl bg-white dark:bg-[#101e33] border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm grid lg:grid-cols-5 gap-6 items-center">
+              <div id="contact" className="mt-10 rounded-3xl bg-white dark:bg-[#101e33] border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm grid lg:grid-cols-5 gap-6 items-center scroll-mt-24">
                 <div className="lg:col-span-2 space-y-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                     <PhoneCall className="w-3.5 h-3.5" /> Free 1-on-1 Expert Guidance
                   </span>
                   <h2 className="font-display text-2xl font-bold text-[#0f2847] dark:text-white">Need help shortlisting?</h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                    Book a free callback with an EduCompass admissions advisor for cut-off checks, fee waivers,
+                    Book a free callback with an EduCampus admissions advisor for cut-off checks, fee waivers,
                     and interview prep.
                   </p>
                 </div>
@@ -525,7 +650,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3">
           <span className="flex items-center gap-1.5 font-semibold text-[#0f2847] dark:text-white">
             <GraduationCap className="w-4 h-4 text-[#153b6e] dark:text-amber-400" />
-            EduCompass · Mumbai Suburban College Portal
+            EduCampus · Mumbai Suburban College Portal
           </span>
           <span className="flex items-center gap-1 text-slate-600 dark:text-slate-300">
             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
